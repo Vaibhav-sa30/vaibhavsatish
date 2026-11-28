@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Research writeups and technical explainers by Vaibhav Satish.">
+    <meta name="description" content="Research writeups by Vaibhav Satish on AI Safety, machine learning and AI evaluation.">
     <title>Vaibhav Satish | Writings — Research Writeups</title>
-
     <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/personal-pages.css">
     <link rel="stylesheet" href="css/writings.css">
@@ -29,24 +28,46 @@
         <h1 class="section-title">Writings</h1>
         <nav class="interest-subnav writings-tabs" data-tab-navigation aria-label="Writing categories">
             <a href="writings.html" aria-current="page">Research Writeups</a>
-            <a href="writings-ai-safety.html">AI Safety</a>
-            <a href="writings-curios.html">Curios</a>
+            <a href="writings-articles.html">Articles</a>
         </nav>
+
         <div id="interest-content" class="interest-content" data-tab-content aria-busy="false">
             <section class="writing-collection" aria-label="Research Writeups">
-                <ul class="pub-list">
-                    <li class="pub-item">
-                        <span class="kicker">Machine Learning · Ground-Up Guide</span>
-                        <span class="pub-title">
-                            <a href="ground-up-understanding-transformers.html" class="pub-title-link">Ground Up Understanding of Transformers</a>
-                        </span>
-                        <span class="pub-venue">October 2026 &nbsp;·&nbsp; ~10 min read</span>
-                        <p class="pub-description">A ground-up tour of how Transformers turn tokens into vectors, move context with attention, and generate text one token at a time.</p>
-                        <div class="pub-links">
-                            <a href="ground-up-understanding-transformers.html" class="pub-link">Read the blog →</a>
-                        </div>
+                <ol class="writeup-timeline">
+                    <li class="writeup-entry">
+                        <time datetime="2026-10">October 2026</time>
+                        <a href="https://vaibhavsatish.substack.com/p/can-we-still-monitor-what-ai-models?r=rcs93" target="_blank" rel="noopener noreferrer">
+                            CoT Monitorability and Controllability
+                        </a>
+                        <p>
+                            Exploring whether chain-of-thought remains a reliable surface for monitoring
+                            model behaviour, and what happens when models can shape or manipulate their
+                            reasoning traces.
+                        </p>
                     </li>
-                </ul>
+
+                    <li class="writeup-entry">
+                        <time datetime="2026-08">August 2026</time>
+                        <a href="social-cognition-agi.html">
+                            The Social Blind Spot: Why AGI Cannot Be Measured Without Social Cognition
+                        </a>
+                        <p>
+                            Examining how to evaluate an AI system's ability to reason about people,
+                            beliefs, social pressure and manipulation.
+                        </p>
+                    </li>
+
+                    <li class="writeup-entry">
+                        <time datetime="2026-05">May 2026</time>
+                        <a href="machine-unlearning.html">
+                            Everything Happening in Machine Unlearning
+                        </a>
+                        <p>
+                            A field guide to how AI systems can forget specific information while
+                            preserving what they know.
+                        </p>
+                    </li>
+                </ol>
             </section>
         </div>
     </main>
