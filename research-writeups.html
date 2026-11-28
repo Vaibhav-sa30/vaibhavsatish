@@ -1,17 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Research essays and writeups by Vaibhav Satish.">
+    <meta name="description" content="Research writeups and technical explorations by Vaibhav Satish.">
     <title>Vaibhav Satish | Research Writeups</title>
     <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/personal-pages.css">
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <script src="js/interests-tabs.js" defer></script>
-    <script src="js/research-dialogs.js" defer></script>
-    <script src="js/artifact-subscribe.js" defer></script>
 </head>
 
 <body>
@@ -27,39 +26,62 @@
 
     <main class="main-content">
         <h1 class="section-title">Research</h1>
+
         <nav class="interest-subnav" data-tab-navigation aria-label="Research sections">
             <a href="research.html">Papers</a>
             <a href="research-implementations.html">Implementations</a>
             <a href="research-writeups.html" aria-current="page">Writeups</a>
             <a href="artifacts.html">Artifacts</a>
         </nav>
-        <div id="interest-content" class="interest-content" data-tab-content aria-busy="false">
-            <ul class="pub-list artifact-list">
-                <li class="pub-item">
-                    <span class="kicker">Research notebook · November 2026</span>
-                    <span class="pub-title"><a href="mcculloch-pitts-neuron-writeup.html" class="pub-title-link">McCulloch–Pitts Reconstruction</a></span>
-                    <p class="pub-description">A first-principles notebook following the paper’s assumptions through temporal logic, neuron and synapse implementations, network construction, and simulation.</p>
-                    <div class="pub-links"><a href="mcculloch-pitts-neuron-writeup.html" class="pub-link">Read the writeup →</a></div>
+
+        <div id="interest-content" class="interest-content" data-tab-content>
+            <ol class="writeup-timeline">
+
+                <li class="writeup-entry">
+                    <time datetime="2026-11">November 2026</time>
+                    <a href="mcculloch-pitts-neuron-writeup.html">
+                        McCulloch–Pitts Reconstruction
+                    </a>
+                    <p>
+                        A first-principles reconstruction of the original paper, covering temporal logic,
+                        neuron and synapse implementations, network construction and simulation.
+                    </p>
                 </li>
-                <li class="pub-item">
-                    <span class="kicker">Technical essay · May 2026</span>
-                    <span class="pub-title"><a href="machine-unlearning.html" class="pub-title-link">Everything Happening in Machine Unlearning</a></span>
-                    <p class="pub-description">A field guide to how AI systems can forget specific information while preserving what they know.</p>
-                    <div class="pub-links"><a href="machine-unlearning.html" class="pub-link">Read the essay →</a></div>
+
+                <li class="writeup-entry">
+                    <time datetime="2026-08">August 2026</time>
+                    <a href="brain-consciousness.html">
+                        What Is It About Our Brains That We Still Don’t Understand?
+                    </a>
+                    <p>
+                        Exploring open questions around consciousness, memory, thought and the limits
+                        of current neuroscience.
+                    </p>
                 </li>
-                <li class="pub-item">
-                    <span class="kicker">Neuroscience · August 2026</span>
-                    <span class="pub-title"><a href="brain-consciousness.html" class="pub-title-link">What Is It About Our Brains That We Still Don’t Understand?</a></span>
-                    <p class="pub-description">A survey of open questions around consciousness, memory, thought, and the limits of current neuroscience.</p>
-                    <div class="pub-links"><a href="brain-consciousness.html" class="pub-link">Read the essay →</a></div>
+
+                <li class="writeup-entry">
+                    <time datetime="2026-08">August 2026</time>
+                    <a href="social-cognition-agi.html">
+                        The Social Blind Spot: Evaluating Social Cognition in AGI
+                    </a>
+                    <p>
+                        Exploring how to evaluate an AI system's ability to reason about people,
+                        beliefs and social pressure.
+                    </p>
                 </li>
-                <li class="pub-item">
-                    <span class="kicker">Evaluation · August 2026</span>
-                    <span class="pub-title"><a href="social-cognition-agi.html" class="pub-title-link">The Social Blind Spot: Evaluating Social Cognition in AGI</a></span>
-                    <p class="pub-description">An exploration of how to measure an AI system’s ability to reason about people, beliefs, and social pressure.</p>
-                    <div class="pub-links"><a href="social-cognition-agi.html" class="pub-link">Read the essay →</a></div>
+
+                <li class="writeup-entry">
+                    <time datetime="2026-05">May 2026</time>
+                    <a href="machine-unlearning.html">
+                        Everything Happening in Machine Unlearning
+                    </a>
+                    <p>
+                        A field guide to how AI systems can forget specific information while
+                        preserving what they know.
+                    </p>
                 </li>
-            </ul>
+
+            </ol>
         </div>
     </main>
 
