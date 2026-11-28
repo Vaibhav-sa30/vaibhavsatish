@@ -57,3 +57,28 @@
     padding: 1rem;
   }
 }
+
+
+/* Consistent engagement controls across both article templates */
+#engagement-section,
+#engagement-section * {
+  box-sizing: border-box;
+}
+#engagement-section {
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+#engagement-section button,
+#engagement-section input,
+#engagement-section textarea {
+  font-family: var(--font-sans);
+}
+#engagement-section button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.engagement-init-error {
+  padding: 1rem 0;
+  color: var(--ink-muted);
+  font: 13px/1.6 var(--font-sans);
+}
