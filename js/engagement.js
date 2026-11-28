@@ -207,7 +207,7 @@
         bar.className = 'top-engagement-bar';
         bar.dataset.engagementBar = 'true';
         bar.innerHTML = `
-            <button type="button" class="top-engagement-btn" data-like-button data-article-id="${articleId}" aria-pressed="false" disabled>
+            <button type="button" class="top-engagement-btn" data-like-button data-article-id="${articleId}" aria-pressed="false">
                 <span data-like-label>Like</span><span data-like-count>—</span>
             </button>
             <a class="top-engagement-stat" href="#engagement-section"><span data-comment-count>—</span> Comments</a>
@@ -271,7 +271,7 @@
         } catch (error) {
             console.error(`Could not load engagement for ${articleId}:`, error);
             document.querySelectorAll('[data-like-button]').forEach((button) => { button.disabled = false; });
-            setStatus(status, 'Likes could not be loaded. Please try again.', true);
+            setStatus(status, 'Likes could not be loaded. Check the browser console or Supabase configuration.', true);
         }
 
         const list = document.querySelector('[data-comments-list]');
@@ -426,7 +426,7 @@
             visitorId = getVisitorId();
         } catch (error) {
             console.error('Could not initialize article engagement:', error);
-            engagement.textContent = 'Likes and comments need a secure browser session to load.';
+            engagement.innerHTML = '<p class="engagement-init-error" role="status">Likes and comments could not initialize in this browser session. Please enable site storage and reload.</p>';
             return;
         }
 
