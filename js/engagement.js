@@ -4,7 +4,6 @@
     const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZyZ3pjd3NxYmFrYXd5cnFlZ3hqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5OTY4MjgsImV4cCI6MjEwMTU3MjgyOH0.gx7BkqFV604F-KclMAgaJ_c-s7Re9FFnlZoGs1PAVSI';
     const VISITOR_ID_KEY = 'portfolio_anonymous_visitor_id';
     const COMMENT_MAX_LENGTH = 2000;
-    const NAME_MAX_LENGTH = 50;
 
     let supabaseClient = null;
     let supabaseClientPromise = null;
@@ -235,10 +234,7 @@
                 <section class="comments-container" aria-labelledby="comments-title-${articleId}">
                     <h3 class="comments-title" id="comments-title-${articleId}">Discussion &amp; Comments</h3>
                     <form class="comment-form" data-comment-form novalidate>
-                        <div class="form-group">
-                            <label class="engagement-field-label" for="comment-name-${articleId}">Display name</label>
-                            <input type="text" id="comment-name-${articleId}" name="author_name" placeholder="Your name or handle" required maxlength="${NAME_MAX_LENGTH}" autocomplete="name" class="comment-input">
-                        </div>
+                        <input type="hidden" name="author_name" value="Anonymous">
                         <div class="form-group">
                             <label class="engagement-field-label" for="comment-content-${articleId}">Comment</label>
                             <textarea id="comment-content-${articleId}" name="content" placeholder="Share your thoughts or questions…" required maxlength="${COMMENT_MAX_LENGTH}" rows="4" class="comment-textarea"></textarea>
@@ -298,7 +294,7 @@
             return 'Your comment could not be accepted. Please review it and try again.';
         }
         if (errorText.includes('INVALID_COMMENT')) {
-            return `Check the display name and keep your comment within ${COMMENT_MAX_LENGTH} characters.`;
+            return `Keep your comment within ${COMMENT_MAX_LENGTH} characters.`;
         }
         return 'Your comment could not be submitted. Please try again.';
     }
@@ -323,41 +319,46 @@
         });
 
         document.querySelectorAll('[data-share-button]').forEach((button) => {
-            button.addEventListener('click', async () => {
-                const status = button.parentElement.querySelector('[data-share-status]');
-                try {
-                    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
-                    else {
-                        await navigator.clipboard.writeText(location.href);
-                        setStatus(status, 'Link copied.');
-                        window.setTimeout(() => setStatus(status, ''), 1800);
-                    }
-                } catch (error) {
-                    if (error?.name !== 'AbortError') {
-                        console.error('Could not share this writeup:', error);
-                        setStatus(status, 'Sharing is unavailable in this browser.', true);
-                    }
-                }
+            button.addEventListener('click', () => {
+                const dialog = document.getElementById('article-share-dialog');
+                if (!dialog) return;
+                const encodedUrl = encodeURIComponent(window.location.href);
+                const encodedTitle = encodeURIComponent(document.title);
+                const destinations = {
+                    x: 'https://twitter.com/intent/tweet?url=' + encodedUrl + '&text=' + encodedTitle,
+                    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl,
+                    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl,
+                    whatsapp: 'https://wa.me/?text=' + encodedTitle + '%20' + encodedUrl
+                };
+                Object.entries(destinations).forEach(([network, url]) => {
+                    const link = dialog.querySelector('[data-share-link="' + network + '"]');
+                    if (link) link.href = url;
+                });
+                dialog.showModal();
             });
         });
+        const shareDialog = document.getElementById('article-share-dialog');
+        if (shareDialog) {
+            shareDialog.querySelector('[data-share-close]')?.addEventListener('click', () => shareDialog.close());
+            shareDialog.addEventListener('click', (event) => { if (event.target === shareDialog) shareDialog.close(); });
+            shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
+                const status = shareDialog.querySelector('[data-share-dialog-status]');
+                try { await navigator.clipboard.writeText(window.location.href); setStatus(status, 'Article link copied.'); }
+                catch (error) { setStatus(status, 'Could not copy the link in this browser.', true); }
+            });
+        }
 
         const form = document.querySelector('[data-comment-form]');
         if (!form) return;
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
-            const nameInput = form.elements.author_name;
             const contentInput = form.elements.content;
             const honeypot = form.elements.website;
             const status = form.querySelector('[data-comment-status]');
             const submitButton = form.querySelector('[data-comment-submit]');
-            const authorName = nameInput.value.trim();
+            const authorName = "Anonymous";
             const content = contentInput.value.trim();
 
-            if (!authorName || authorName.length > NAME_MAX_LENGTH) {
-                setStatus(status, `Add a display name of ${NAME_MAX_LENGTH} characters or fewer.`, true);
-                nameInput.focus();
-                return;
-            }
             if (!content || content.length > COMMENT_MAX_LENGTH) {
                 setStatus(status, `Write a comment of ${COMMENT_MAX_LENGTH} characters or fewer.`, true);
                 contentInput.focus();
