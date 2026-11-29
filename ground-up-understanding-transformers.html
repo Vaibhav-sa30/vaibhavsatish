@@ -46,6 +46,11 @@
     </header>
 
     <main class="main-content transformer-essay">
+        <div class="article-status-banner" role="note" aria-label="Article status">
+            <span class="article-status-indicator" aria-hidden="true"></span>
+            <p><strong>Work in progress.</strong> I’m still developing this article, so some sections may be incomplete or subject to revision. Please treat this as an evolving draft rather than a finished piece.</p>
+        </div>
+
         <header class="essay-header">
             <span class="kicker">Machine Learning · A Ground-Up Guide</span>
             <h1 class="essay-title">Ground Up Understanding of Transformers</h1>
@@ -915,6 +920,21 @@ L(\boldsymbol{\theta})
             <p><a href="writings-articles.html" class="article-back-link">← Back to Articles</a></p>
         </article>
         <div id="engagement-section" data-article-id="ground-up-understanding-transformers"></div>
+        <dialog class="article-share-dialog" id="article-share-dialog" aria-labelledby="article-share-title">
+            <div class="article-share-dialog-header">
+                <h2 id="article-share-title">Share this article</h2>
+                <button type="button" class="article-share-close" data-share-close aria-label="Close share dialog">×</button>
+            </div>
+            <p class="article-share-description">Choose where you’d like to share it.</p>
+            <div class="article-share-options">
+                <a data-share-link="x" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                <a data-share-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a data-share-link="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a data-share-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <button type="button" data-share-copy>Copy link</button>
+            </div>
+            <p class="article-share-status" data-share-dialog-status role="status" aria-live="polite"></p>
+        </dialog>
     </main>
 
     <footer class="site-footer">
