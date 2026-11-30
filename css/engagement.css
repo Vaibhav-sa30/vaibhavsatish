@@ -163,3 +163,7 @@
 .comment-body { margin:.35rem 0 0; color:var(--ink-muted); font:15px/1.65 'Newsreader',Georgia,serif; }
 .no-comments,.comments-loading { color:var(--ink-faint); font:13px 'DM Sans',sans-serif; }
 @media(max-width:600px){.top-engagement-bar,.engagement-action-bar{gap:.4rem}.top-engagement-btn,.engagement-btn,.comment-submit-btn{min-height:38px}}
+
+/* Icon controls use the site article chrome stylesheet for their visual treatment. */
+#engagement-section .engagement-action-bar { border:0; padding:0; }
+#engagement-section .comment-submit-btn { border-radius:4px; }
