@@ -25,6 +25,76 @@ const TIMELINE_DATA = [
         }
       },
       {
+        id: "gpt2-from-scratch-nov-2026",
+        date: "November 28–30, 2026",
+        title: "Learning GPT-2 from First Principles",
+        organization: "Independent Study",
+        category: "Education",
+        summary: "Working through a from-scratch GPT-2 implementation, focusing on why each architectural component exists and how the pieces fit together.",
+        details: [
+          "Began the GPT-2 from-scratch learning project on November 28.",
+          "Using a Colab notebook to work through the implementation and document the learning process.",
+          "The project is ongoing."
+        ],
+        tags: ["GPT-2", "Transformers", "From Scratch", "Ongoing"],
+        link: {
+          url: "https://colab.research.google.com/drive/1UVVLnQRHTD6CrwYbcE9Gn0DbVbxV576s?usp=sharing",
+          label: "Open Colab Notebook"
+        }
+      },
+      {
+        id: "python-ai-safety-notebook-nov-2026",
+        date: "November 26–27, 2026",
+        title: "Building a Python Notebook for AI Safety",
+        organization: "Independent Study",
+        category: "Education",
+        summary: "Built a dedicated Colab notebook for revising Python with programming tasks oriented towards AI Safety work.",
+        details: [
+          "Moved from general Python revision towards a dedicated notebook organized around programming tasks relevant to AI Safety research.",
+          "Created a separate Colab notebook to collect and work through the material."
+        ],
+        tags: ["Python", "AI Safety", "Colab"],
+        link: {
+          url: "https://colab.research.google.com/drive/13-x6NtjV9aSAYs4qvJYJ7A9pl4LUCE88?usp=sharing",
+          label: "Open Colab Notebook"
+        }
+      },
+      {
+        id: "python-revision-marathon-nov-2026",
+        date: "November 25, 2026",
+        title: "Revisiting Python: Fundamentals to Advanced",
+        organization: "Independent Study",
+        category: "Education",
+        summary: "Started a Python revision marathon using CS50 material as a starting point, working through the material in a Colab notebook.",
+        details: [
+          "Started revisiting Python fundamentals and more advanced topics before moving further into model implementation and research code.",
+          "Created a Colab notebook to work through the material rather than relying on lectures alone."
+        ],
+        tags: ["Python", "CS50", "Programming"],
+        link: {
+          url: "https://colab.research.google.com/drive/1qN5DBMh5E6jLDmWtjlqPFHuEqp7xGmdz?usp=sharing",
+          label: "Open Colab Notebook"
+        }
+      },
+      {
+        id: "specification-gaming-reading-nov-2026",
+        date: "November 24, 2026",
+        title: "Reading the Foundations: Specification Gaming",
+        organization: "Independent AI Safety Study",
+        category: "Research",
+        summary: "Read foundational AI Safety material, including DeepMind’s article on specification gaming, and reflected on the difficulty of translating human intentions into machine objectives.",
+        details: [
+          "Read “Specification gaming: the flip side of AI ingenuity” by DeepMind.",
+          "Reflected on how difficult faithful communication can be even between humans, given ordinary miscommunication, miscalculation, misjudgment and misunderstanding.",
+          "This raises a deeper challenge for systems that must act on objectives specified by people."
+        ],
+        tags: ["Specification Gaming", "Reward Hacking", "AI Alignment", "Reading"],
+        link: {
+          url: "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+          label: "Read DeepMind Article"
+        }
+      },
+      {
         id: "mcculloch-pitts-neuron-2026",
         date: "November 2026",
         title: "Built McCulloch–Pitts Neuron from Scratch",
