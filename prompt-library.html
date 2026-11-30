@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prompts for independent AI Safety learning and research.">
+    <title>Vaibhav Satish | Prompt Library</title>
+    <link rel="stylesheet" href="css/research.css">
+    <link rel="stylesheet" href="css/personal-pages.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <script src="js/interests-tabs.js" defer></script>
+    <script src="js/research-playground.js" defer></script>
+    <script src="js/research-dialogs.js" defer></script>
+    <script src="js/artifact-subscribe.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+        <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+            <a href="about.html" class="nav-tab-btn">About</a>
+            <a href="research.html" class="nav-tab-btn active" aria-current="page">Research</a>
+            <a href="writings.html" class="nav-tab-btn">Writings</a>
+            <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+        </nav>
+    </header>
+    <main class="main-content">
+        <h1 class="section-title">Research</h1>
+        <nav class="interest-subnav" data-tab-navigation aria-label="Research sections">
+            <a href="research.html">Papers</a>
+            <a href="research-implementations.html">Implementations</a>
+            <a href="research-playground.html" aria-current="page">Playground</a>
+            <a href="prompt-library.html">Prompt Library</a>
+        </nav>
+        <div id="interest-content" class="interest-content" data-tab-content aria-busy="false">
+            <p class="prompt-library-intro">A small collection of prompts for people learning, exploring and doing independent research in AI Safety. They are designed to help you think more carefully with your preferred LLM, not outsource judgement to it. Replace the bracketed sections with your own material and ask the model to distinguish evidence from speculation.</p>
+            <div class="prompt-library-list">
+            <article class="prompt-card">
+                <h2>For someone entering AI Safety</h2>
+                <p>Use this to build a structured starting map without getting a shallow list of buzzwords.</p>
+                <pre id="prompt-1">I am beginning to study technical AI Safety. Help me build a learning map around the central problems rather than giving me a generic list of topics.
+
+Start by distinguishing:
+- What can go wrong as AI systems become more capable?
+- Which problems are about specification, learning, generalisation, oversight, evaluation, interpretability, and control?
+- Which are empirical research questions, and which are conceptual or governance questions?
+
+For each area, explain the motivating problem, give one concrete example, identify prerequisite concepts, and suggest one foundational paper or resource. Distinguish established findings from open hypotheses. Do not imply that the field has settled questions that remain contested.</pre>
+                <button type="button" data-prompt-copy="prompt-1">Copy prompt</button>
+            </article>
+            <article class="prompt-card">
+                <h2>Read a research paper critically</h2>
+                <p>A paper-reading companion that asks what the evidence actually establishes.</p>
+                <pre id="prompt-2">Help me read the following AI Safety paper as a critical research assistant.
+
+Paper / excerpt:
+[PASTE PAPER, ABSTRACT, OR SECTION]
+
+Organise your analysis into:
+1. The exact research question.
+2. The authors' central claim.
+3. The mechanism or argument proposed.
+4. Experimental setup, baselines, metrics, and assumptions.
+5. What the results directly support.
+6. What they do not establish.
+7. Important limitations, confounders, and alternative explanations.
+8. The most useful follow-up experiment.
+
+Preserve the paper's terminology. Separate the authors' claims from your interpretation. If information is absent from the supplied text, say so rather than filling the gap from memory.</pre>
+                <button type="button" data-prompt-copy="prompt-2">Copy prompt</button>
+            </article>
+            <article class="prompt-card">
+                <h2>Turn a safety claim into an experiment</h2>
+                <p>For moving from an interesting observation to a testable, bounded investigation.</p>
+                <pre id="prompt-3">I have the following AI Safety claim or observation:
+
+[STATE CLAIM]
+
+Help me turn it into a small empirical investigation that I can run with limited compute.
+
+Please specify:
+- A falsifiable research question and hypothesis.
+- The mechanism being tested.
+- Independent and dependent variables.
+- A minimal experimental setup and suitable controls.
+- Baselines and evaluation metrics.
+- What result would support, weaken, or fail to distinguish the hypothesis.
+- Likely confounders and failure modes.
+- A staged implementation plan, starting with the smallest useful experiment.
+
+Do not manufacture novelty claims. Flag where the proposal is only a learning exercise, where it could become a research contribution, and what prior work I should check before making a novelty claim.</pre>
+                <button type="button" data-prompt-copy="prompt-3">Copy prompt</button>
+            </article>
+            <article class="prompt-card">
+                <h2>Audit a reward function</h2>
+                <p>A focused prompt for specification gaming, reward hacking, and proxy failures.</p>
+                <pre id="prompt-4">Act as a sceptical reviewer of this agent task and reward specification.
+
+Intended task:
+[DESCRIBE WHAT THE AGENT SHOULD ACCOMPLISH]
+
+Reward function / evaluator:
+[PASTE THE REWARD FUNCTION OR EVALUATION RULES]
+
+Environment and available actions:
+[DESCRIBE THE ENVIRONMENT]
+
+Identify:
+1. The intended objective and the measurable proxy.
+2. Assumptions that connect the proxy to the intended objective.
+3. Ways an agent could score highly while failing the intended task.
+4. Opportunities for reward tampering, evaluator exploitation, or distribution-shift failures.
+5. Which loopholes are demonstrated by the specification and which are merely hypotheses.
+6. Tests that could distinguish genuine task completion from proxy optimisation.
+
+For each proposed exploit, give a concrete trajectory or example. Do not claim an exploit is possible unless it follows from the stated environment and action space.</pre>
+                <button type="button" data-prompt-copy="prompt-4">Copy prompt</button>
+            </article>
+            <article class="prompt-card">
+                <h2>Understand unfamiliar research code</h2>
+                <p>A first-principles walkthrough that does not skip the purpose of each component.</p>
+                <pre id="prompt-5">I am learning this codebase and want to understand it from first principles.
+
+Repository / file:
+[PASTE LINK OR CODE]
+
+My current understanding:
+[DESCRIBE WHAT YOU KNOW, OR SAY THAT YOU ARE STARTING FROM ZERO]
+
+Walk through the code in execution order. For each important class, function, tensor, or module:
+- Explain what problem it solves.
+- Explain why it is needed in this implementation.
+- Trace the inputs, outputs, and shapes where relevant.
+- Connect it to the underlying paper or algorithm when the code supports that connection.
+- Identify assumptions and implementation choices.
+- Suggest a tiny test or experiment that would verify my understanding.
+
+Do not rewrite the entire codebase at once. Explain one coherent unit at a time, then ask me to predict what happens before revealing the answer.</pre>
+                <button type="button" data-prompt-copy="prompt-5">Copy prompt</button>
+            </article>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <ul class="links"><li><a href="https://github.com/Vaibhav-sa30" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://linkedin.com/in/vaibhavsatish" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="mailto:vaibhavsatish9@gmail.com">Email</a></li><li><a href="https://drive.google.com/file/d/13f7uwOhL05hUTzyEP_JaRekRBXZEWbAX/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li><li><a href="https://cal.com/vaibhav-satish/30min" target="_blank" rel="noopener noreferrer">Chat</a></li></ul>
+        <div class="footer-copy">&copy; 2026 Vaibhav Satish</div>
+    </footer>
+    <script src="js/engagement.js"></script>
+</body>
+</html>
