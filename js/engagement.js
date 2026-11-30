@@ -206,11 +206,15 @@
         bar.className = 'top-engagement-bar';
         bar.dataset.engagementBar = 'true';
         bar.innerHTML = `
-            <button type="button" class="top-engagement-btn" data-like-button data-article-id="${articleId}" aria-pressed="false">
-                <span data-like-label>Like</span><span data-like-count>—</span>
+            <button type="button" class="icon-action" data-like-button data-article-id="${articleId}" aria-label="Like this article" title="Like" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-like-count>—</span>
             </button>
-            <a class="top-engagement-stat" href="#engagement-section"><span data-comment-count>—</span> Comments</a>
-            <button type="button" class="top-engagement-btn" data-share-button>Share</button>
+            <a class="icon-action" href="#engagement-section" aria-label="Jump to comments" title="Comments">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span data-comment-count>—</span>
+            </a>
+            <button type="button" class="icon-action" data-share-button aria-label="Share this article" title="Share">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+            </button>
             <span class="top-share-toast" data-share-status role="status" aria-live="polite"></span>
         `;
         byline.insertAdjacentElement('afterend', bar);
@@ -224,10 +228,12 @@
         container.innerHTML = `
             <div class="engagement-wrapper">
                 <div class="engagement-action-bar">
-                    <button type="button" class="engagement-btn like-btn" data-like-button data-article-id="${articleId}" aria-pressed="false" disabled>
-                        <span data-like-label>Like</span><span data-like-count>—</span>
+                    <button type="button" class="icon-action" data-like-button data-article-id="${articleId}" aria-label="Like this article" title="Like" aria-pressed="false" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-like-count>—</span>
                     </button>
-                    <button type="button" class="engagement-btn secondary-btn" data-share-button>Share</button>
+                    <button type="button" class="icon-action" data-share-button aria-label="Share this article" title="Share">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                    </button>
                     <span class="share-toast" data-share-status role="status" aria-live="polite"></span>
                 </div>
                 <p class="like-sync-status" data-like-status role="status" aria-live="polite">Loading likes…</p>
@@ -318,10 +324,43 @@
             });
         });
 
+        let shareDialog = document.getElementById('article-share-dialog');
+        if (!shareDialog) {
+            shareDialog = document.createElement('dialog');
+            shareDialog.id = 'article-share-dialog';
+            shareDialog.className = 'article-share-dialog';
+            shareDialog.setAttribute('aria-labelledby', 'article-share-title');
+            shareDialog.innerHTML = `
+                <div class="article-share-dialog-header">
+                    <h2 id="article-share-title">Share this article</h2>
+                    <button type="button" class="article-share-close" data-share-close aria-label="Close dialog">×</button>
+                </div>
+                <p class="article-share-description">Share this article using one of the options below.</p>
+                <div class="article-share-options">
+                    <a data-share-link="x" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                    <a data-share-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a data-share-link="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a data-share-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <button type="button" data-share-copy>Copy link</button>
+                </div>
+                <p class="article-share-status" data-share-dialog-status role="status" aria-live="polite"></p>
+            `;
+            document.body.appendChild(shareDialog);
+        }
+        if (!shareDialog.dataset.handlersBound) {
+            shareDialog.dataset.handlersBound = 'true';
+            shareDialog.querySelector('[data-share-close]')?.addEventListener('click', () => shareDialog.close());
+            shareDialog.addEventListener('click', (event) => { if (event.target === shareDialog) shareDialog.close(); });
+            shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
+                const status = shareDialog.querySelector('[data-share-dialog-status]');
+                try { await navigator.clipboard.writeText(window.location.href); setStatus(status, 'Article link copied.'); }
+                catch (error) { setStatus(status, 'Could not copy the link in this browser.', true); }
+            });
+        }
         document.querySelectorAll('[data-share-button]').forEach((button) => {
+            if (button.dataset.shareBound) return;
+            button.dataset.shareBound = 'true';
             button.addEventListener('click', () => {
-                const dialog = document.getElementById('article-share-dialog');
-                if (!dialog) return;
                 const encodedUrl = encodeURIComponent(window.location.href);
                 const encodedTitle = encodeURIComponent(document.title);
                 const destinations = {
@@ -331,22 +370,12 @@
                     whatsapp: 'https://wa.me/?text=' + encodedTitle + '%20' + encodedUrl
                 };
                 Object.entries(destinations).forEach(([network, url]) => {
-                    const link = dialog.querySelector('[data-share-link="' + network + '"]');
+                    const link = shareDialog.querySelector('[data-share-link="' + network + '"]');
                     if (link) link.href = url;
                 });
-                dialog.showModal();
+                if (!shareDialog.open) shareDialog.showModal();
             });
         });
-        const shareDialog = document.getElementById('article-share-dialog');
-        if (shareDialog) {
-            shareDialog.querySelector('[data-share-close]')?.addEventListener('click', () => shareDialog.close());
-            shareDialog.addEventListener('click', (event) => { if (event.target === shareDialog) shareDialog.close(); });
-            shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
-                const status = shareDialog.querySelector('[data-share-dialog-status]');
-                try { await navigator.clipboard.writeText(window.location.href); setStatus(status, 'Article link copied.'); }
-                catch (error) { setStatus(status, 'Could not copy the link in this browser.', true); }
-            });
-        }
 
         const form = document.querySelector('[data-comment-form]');
         if (!form) return;
