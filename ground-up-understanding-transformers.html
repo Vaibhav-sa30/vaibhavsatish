@@ -33,18 +33,17 @@
         .gradient-descent-section { margin: 3rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
         .essay-takeaway { margin: 2rem 0; padding: 1.2rem 1.4rem; background: var(--surface); border-left: 3px solid var(--accent); color: var(--ink); }
     </style>
-    <link rel="stylesheet" href="css/article-chrome.css">
 </head>
 <body>
-    <header class="masthead article-masthead">
-  <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
-  <nav class="nav-tabs primary-nav" aria-label="Main navigation">
-    <a href="about.html" class="nav-tab-btn">About</a>
-    <a href="research.html" class="nav-tab-btn">Research</a>
-    <a href="writings.html" class="nav-tab-btn active" aria-current="page">Writings</a>
-    <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
-  </nav>
-</header>
+    <header class="masthead">
+        <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+        <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+            <a href="about.html" class="nav-tab-btn">About</a>
+            <a href="research.html" class="nav-tab-btn">Research</a>
+            <a href="writings.html" class="nav-tab-btn active" aria-current="page">Writings</a>
+            <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+        </nav>
+    </header>
 
     <main class="main-content transformer-essay">
         <p class="article-status">I’m still working on this article. It is an unfinished draft and may change as I continue developing it.</p>
@@ -917,21 +916,6 @@ L(\boldsymbol{\theta})
             <p><a href="writings-articles.html" class="article-back-link">← Back to Articles</a></p>
         </article>
         <div id="engagement-section" data-article-id="ground-up-understanding-transformers"></div>
-        <dialog class="article-share-dialog" id="article-share-dialog" aria-labelledby="article-share-title">
-            <div class="article-share-dialog-header">
-                <h2 id="article-share-title">Share this article</h2>
-                <button type="button" class="article-share-close" data-share-close aria-label="Close share dialog">×</button>
-            </div>
-            <p class="article-share-description">Choose where you’d like to share it.</p>
-            <div class="article-share-options">
-                <a data-share-link="x" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-                <a data-share-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a data-share-link="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
-                <a data-share-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <button type="button" data-share-copy>Copy link</button>
-            </div>
-            <p class="article-share-status" data-share-dialog-status role="status" aria-live="polite"></p>
-        </dialog>
     </main>
 
     <footer class="site-footer">
@@ -959,5 +943,6 @@ L(\boldsymbol{\theta})
         });
     </script>
     <script src="js/engagement.js"></script>
+    <link rel="stylesheet" href="css/article-chrome.css">
 </body>
 </html>
