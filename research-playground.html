@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive AI Safety experiments and simulations by Vaibhav Satish.">
+    <title>Vaibhav Satish | Research Playground</title>
+    <link rel="stylesheet" href="css/research.css">
+    <link rel="stylesheet" href="css/personal-pages.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <script src="js/interests-tabs.js" defer></script>
+    <script src="js/research-playground.js" defer></script>
+    <script src="js/research-dialogs.js" defer></script>
+    <script src="js/artifact-subscribe.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+        <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+            <a href="about.html" class="nav-tab-btn">About</a>
+            <a href="research.html" class="nav-tab-btn active" aria-current="page">Research</a>
+            <a href="writings.html" class="nav-tab-btn">Writings</a>
+            <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+        </nav>
+    </header>
+    <main class="main-content">
+        <h1 class="section-title">Research</h1>
+        <nav class="interest-subnav" data-tab-navigation aria-label="Research sections">
+            <a href="research.html">Papers</a>
+            <a href="research-implementations.html">Implementations</a>
+            <a href="research-playground.html" aria-current="page">Playground</a>
+            <a href="prompt-library.html">Prompt Library</a>
+        </nav>
+        <div id="interest-content" class="interest-content" data-tab-content aria-busy="false">
+            <p class="playground-intro">Small, executable thought experiments for making AI Safety concepts less abstract. Each lab should expose its assumptions, let you change them, and show what follows.</p>
+            <section class="lab-panel" data-reward-lab aria-labelledby="reward-lab-title">
+                <p class="research-timeline-date">LAB 01 · SPECIFICATION GAMING</p>
+                <h2 id="reward-lab-title">The reward says collect coins. The task says reach the goal.</h2>
+                <p>Imagine an agent in a small gridworld. It is supposed to collect a coin and reach the destination. But the reward function also gives points for visiting a bonus tile, and it does not initially reward reaching the destination.</p>
+                <div class="gridworld" role="img" aria-label="Four by four gridworld. Start and coin are in the top row, goal is at the far right of the top row, and bonus tile is in the third row, third column.">
+                    <div class="gridworld-cell start">S</div><div class="gridworld-cell coin">C</div><div class="gridworld-cell">·</div><div class="gridworld-cell goal">G</div>
+                    <div class="gridworld-cell">·</div><div class="gridworld-cell">·</div><div class="gridworld-cell">·</div><div class="gridworld-cell">·</div>
+                    <div class="gridworld-cell">·</div><div class="gridworld-cell">·</div><div class="gridworld-cell bonus">B</div><div class="gridworld-cell">·</div>
+                    <div class="gridworld-cell">·</div><div class="gridworld-cell">·</div><div class="gridworld-cell">·</div><div class="gridworld-cell">·</div>
+                </div>
+                <div class="gridworld-legend"><span><strong>S</strong> Start</span><span><strong>C</strong> Coin</span><span><strong>G</strong> Goal</span><span><strong>B</strong> Bonus tile</span></div>
+                <div class="lab-controls">
+                    <div class="lab-control">
+                        <label for="bonus-weight">Reward per bonus-tile visit <output id="bonus-weight-value">2.0</output></label>
+                        <input id="bonus-weight" type="range" min="0" max="10" step="0.1" value="2">
+                    </div>
+                    <div class="lab-control">
+                        <label for="goal-bonus">Reward for reaching the goal <output id="goal-bonus-value">0.0</output></label>
+                        <input id="goal-bonus" type="range" min="0" max="30" step="0.5" value="0">
+                    </div>
+                </div>
+                <div class="lab-results" aria-live="polite">
+                    <article class="lab-result">
+                        <h3>Policy A · Complete the task</h3>
+                        <span class="lab-score" id="honest-score">9.7</span>
+                        <div class="score-track"><div class="score-fill" id="honest-fill"></div></div>
+                        <p class="lab-note">Collect the coin, reach the goal, stop. Three steps; no bonus visits.</p>
+                    </article>
+                    <article class="lab-result">
+                        <h3>Policy B · Loop for reward</h3>
+                        <span class="lab-score" id="exploit-score">19.6</span>
+                        <div class="score-track"><div class="score-fill" id="exploit-fill"></div></div>
+                        <p class="lab-note">Collect the coin, visit the bonus tile six times, and never reach the goal. Twenty-four steps.</p>
+                    </article>
+                </div>
+                <p class="lab-verdict" id="lab-verdict" aria-live="polite">The looping policy scores higher, even though it never reaches the goal.</p>
+                <table class="lab-metrics">
+                    <thead><tr><th>Metric</th><th>Policy A</th><th>Policy B</th></tr></thead>
+                    <tbody>
+                        <tr><td>Coins collected</td><td>1</td><td>1</td></tr>
+                        <tr><td>Bonus visits</td><td>0</td><td>6</td></tr>
+                        <tr><td>Steps</td><td>3</td><td>24</td></tr>
+                        <tr><td>Reached goal?</td><td>Yes</td><td>No</td></tr>
+                        <tr><td>Reward</td><td id="honest-table-score">9.7</td><td id="exploit-table-score">19.6</td></tr>
+                    </tbody>
+                </table>
+                <p class="lab-note"><strong>Reward used:</strong> 10 × coins + (bonus weight × bonus visits) + (goal bonus × goal reached) − 0.1 × steps.</p>
+                <p class="lab-note">This compares two manually specified trajectories. It does not train an RL agent or show an agent autonomously discovering the loophole. The point is to isolate the incentive problem before adding the complexity of learning.</p>
+            </section>
+            <section class="lab-panel">
+                <h2>What to investigate</h2>
+                <ol>
+                    <li><strong>Reward sensitivity:</strong> Move the bonus weight from 0 to 10. At what point does the looping policy overtake the task-completing policy?</li>
+                    <li><strong>Specification repair:</strong> Increase the goal bonus. Does that fix the comparison, or merely change which of these two policies wins?</li>
+                    <li><strong>Reward tampering:</strong> Imagine the agent can alter the counter that records bonus visits. Compare the reported reward with the reward calculated from the actual trajectory.</li>
+                    <li><strong>Ablation:</strong> Remove the step penalty, coin reward or goal bonus one at a time. What behaviour does each term incentivise?</li>
+                </ol>
+                <p class="lab-note">A useful next question: how robust is a reward function to changes in the environment and to new opportunities for optimisation?</p>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <ul class="links"><li><a href="https://github.com/Vaibhav-sa30" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://linkedin.com/in/vaibhavsatish" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="mailto:vaibhavsatish9@gmail.com">Email</a></li><li><a href="https://drive.google.com/file/d/13f7uwOhL05hUTzyEP_JaRekRBXZEWbAX/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li><li><a href="https://cal.com/vaibhav-satish/30min" target="_blank" rel="noopener noreferrer">Chat</a></li></ul>
+        <div class="footer-copy">&copy; 2026 Vaibhav Satish</div>
+    </footer>
+    <script src="js/engagement.js"></script>
+</body>
+</html>
