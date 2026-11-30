@@ -33,26 +33,23 @@
         .gradient-descent-section { margin: 3rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
         .essay-takeaway { margin: 2rem 0; padding: 1.2rem 1.4rem; background: var(--surface); border-left: 3px solid var(--accent); color: var(--ink); }
     </style>
+    <link rel="stylesheet" href="css/article-chrome.css">
 </head>
 <body>
-    <header class="masthead">
-        <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
-        <nav class="nav-tabs primary-nav" aria-label="Main navigation">
-            <a href="about.html" class="nav-tab-btn">About</a>
-            <a href="research.html" class="nav-tab-btn">Research</a>
-            <a href="writings.html" class="nav-tab-btn active" aria-current="page">Writings</a>
-            <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
-        </nav>
-    </header>
+    <header class="masthead article-masthead">
+  <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+  <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+    <a href="about.html" class="nav-tab-btn">About</a>
+    <a href="research.html" class="nav-tab-btn">Research</a>
+    <a href="writings.html" class="nav-tab-btn active" aria-current="page">Writings</a>
+    <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+  </nav>
+</header>
 
     <main class="main-content transformer-essay">
-        <div class="article-status-banner" role="note" aria-label="Article status">
-            <span class="article-status-indicator" aria-hidden="true"></span>
-            <p><strong>Work in progress.</strong> I’m still developing this article, so some sections may be incomplete or subject to revision. Please treat this as an evolving draft rather than a finished piece.</p>
-        </div>
+        <p class="article-status">I’m still working on this article. It is an unfinished draft and may change as I continue developing it.</p>
 
-        <header class="essay-header">
-            <span class="kicker">Machine Learning · A Ground-Up Guide</span>
+<header class="essay-header">
             <h1 class="essay-title">Ground Up Understanding of Transformers</h1>
             <p class="essay-deck">A Transformer is easier to understand when we follow the information: from token IDs, through layers that mix and reshape context, to a probability distribution over the next token.</p>
             <p class="essay-byline">By Vaibhav Satish &nbsp;·&nbsp; October 9, 2026 &nbsp;·&nbsp; Long read</p>
