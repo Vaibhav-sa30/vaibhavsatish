@@ -7,39 +7,21 @@ const TIMELINE_DATA = [
     year: "2026",
     milestones: [
       {
-        id: "ai-safety-canada-2026",
-        date: "December 2026",
-        title: "AI Controllability and Monitorability Talk",
-        organization: "AI Safety Canada Monthly Online Meetup",
-        category: "Community & Talks",
-        summary: "Scheduled to present “AI Controllability and Monitorability” at the AI Safety Canada Monthly Online Meetup, examining whether internal model reasoning traces provide dependable monitoring signals.",
+        id: "gpt2-from-scratch-nov-2026",
+        date: "November 28–30, 2026",
+        title: "Learning GPT-2 from First Principles",
+        organization: "Independent Study",
+        category: "Education",
+        summary: "Working through a from-scratch GPT-2 implementation, focusing on why each architectural component exists, what problem it solves, and how the pieces fit together.",
         details: [
-          "Scheduled to present ongoing work on AI Controllability and Monitorability.",
-          "Examines whether internal chain-of-thought traces and activation states offer dependable signals for monitoring and steering autonomous AI agent behavior.",
-          "Upcoming presentation scheduled for the monthly online community seminar."
+          "Began the GPT-2 from-scratch learning project on November 28.",
+          "Documenting the implementation process in a Colab notebook, working through the architecture component by component.",
+          "The longer-term aim is to extend the implementation towards experiments relevant to AI Safety."
         ],
-        tags: ["Controllability", "Monitorability", "AI Safety", "Upcoming"],
+        tags: ["GPT-2", "Transformers", "From Scratch", "Ongoing"],
         link: {
-          url: null,
-          label: null
-        }
-      },
-      {
-        id: "specification-gaming-reading-nov-2026",
-        date: "November 24, 2026",
-        title: "Reading the Foundations: Specification Gaming",
-        organization: "Independent AI Safety Study",
-        category: "Research",
-        summary: "Read foundational AI Safety material, including DeepMind’s article on specification gaming, and reflected on the difficulty of translating human intentions into machine objectives.",
-        details: [
-          "Read “Specification gaming: the flip side of AI ingenuity” by DeepMind.",
-          "Reflected on how difficult faithful communication can be even between humans, given ordinary miscommunication, miscalculation, misjudgment and misunderstanding.",
-          "This raises a deeper challenge for systems that must act on objectives specified by people."
-        ],
-        tags: ["Specification Gaming", "Reward Hacking", "AI Alignment", "Reading"],
-        link: {
-          url: "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
-          label: "Read DeepMind Article"
+          url: "https://colab.research.google.com/drive/1UVVLnQRHTD6CrwYbcE9Gn0DbVbxV576s?usp=sharing",
+          label: "Open Colab Notebook"
         }
       },
       {
