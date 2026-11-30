@@ -467,20 +467,21 @@
     .domain-grid { grid-template-columns: 1fr; }
   }
 </style>
+    <link rel="stylesheet" href="css/article-chrome.css">
 </head>
 <body>
 
-<header class="masthead">
-  <a href="writings.html" class="masthead-label" style="text-decoration: none; color: var(--ink-faint);">← Back to Writings</a>
-  <div style="display: flex; gap: 1rem; align-items: center;">
-    <a href="index.html" style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none;">Home</a>
-    <a href="research.html" style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none;">Research</a>
-    <a href="writings.html" style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none;">Writings</a>
-  </div>
+<header class="masthead article-masthead">
+  <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+  <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+    <a href="about.html" class="nav-tab-btn">About</a>
+    <a href="research.html" class="nav-tab-btn">Research</a>
+    <a href="writings.html" class="nav-tab-btn active" aria-current="page">Writings</a>
+    <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+  </nav>
 </header>
 
 <div class="hero">
-  <span class="kicker">Machine Unlearning</span>
   <h1>The Art of Forgetting: Everything Happening in Machine Unlearning Right Now</h1>
   <p class="hero-deck">AI models are trained to learn. But what happens when they need to forget? From privacy law to diffusion models to autonomous agents — machine unlearning has quietly become one of the most consequential battlegrounds in all of AI research.</p>
   <div class="byline">Published May 2026 &nbsp;·&nbsp; <span>~22 min read</span></div>
