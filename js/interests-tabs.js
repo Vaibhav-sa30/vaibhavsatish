@@ -3,6 +3,17 @@
   const content = document.querySelector("[data-tab-content], #interest-content");
   if (!tabs || !content) return;
 
+  const initialLinks = Array.from(tabs.querySelectorAll("a[href]"));
+  const hasOngoingTab = initialLinks.some((link) => link.textContent.trim().toLowerCase() === "ongoing");
+  if (!hasOngoingTab) {
+    const papersLink = initialLinks.find((link) => link.textContent.trim().toLowerCase() === "papers");
+    if (papersLink) papersLink.href = "papers.html";
+    const ongoingLink = document.createElement("a");
+    ongoingLink.href = "research.html";
+    ongoingLink.textContent = "Ongoing";
+    tabs.insertBefore(ongoingLink, tabs.firstChild);
+  }
+
   const links = Array.from(tabs.querySelectorAll("a[href]"));
   const allowedPaths = new Set(links.map((link) => new URL(link.href, location.href).pathname));
   const descriptionMeta = document.querySelector('meta[name="description"]');
