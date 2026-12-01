@@ -1168,7 +1168,8 @@
 }
 
 .ai-safety-reading-list .reading-links li {
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.7;
 }
 
 .ai-safety-reading-list .reading-entry-copy {
