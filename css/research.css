@@ -1246,3 +1246,24 @@ h1, h2, h3 {
   .journal-entry dl { grid-template-columns: 1fr; gap: 0.1rem; }
   .journal-entry dd { margin-bottom: 0.45rem; }
 }
+
+
+/* Dense opening research note, matching the Philosophy interest-empty-state treatment. */
+.learning-ropes-section {
+  margin-top: 1.25rem;
+}
+.learning-ropes-section > h2 {
+  margin-bottom: 0.45rem;
+}
+.learning-ropes-section .interest-empty-state {
+  margin-top: 0.65rem;
+}
+.learning-ropes-section .interest-empty-state p {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.learning-ropes-section .interest-empty-state a {
+  color: var(--accent2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
