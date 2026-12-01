@@ -1146,3 +1146,33 @@
 .prompt-card button{padding:.45rem .75rem;border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer;font-family:var(--font-sans);font-size:.78rem}
 .prompt-card button:hover{background:var(--page)}.prompt-card button:focus-visible,.lab-control input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:480px){.gridworld{gap:.22rem;grid-template-columns:repeat(4,minmax(2.5rem,1fr))}.gridworld-cell{font-size:.9rem}}
+
+/* AI Safety reading list — compact spacing to match the Philosophy page */
+.ai-safety-reading-list {
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+}
+
+.ai-safety-reading-list .reading-subsection + .reading-subsection {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+}
+
+.ai-safety-reading-list .reading-subsection h2 {
+  margin-bottom: 0.35rem;
+}
+
+.ai-safety-reading-list .reading-links {
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.ai-safety-reading-list .reading-links li {
+  line-height: 1.5;
+}
+
+.ai-safety-reading-list .reading-entry-copy {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
