@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Research journal documenting experiments and findings on generalisation and continual learning in real-time agents.">
+    <title>Investigating Generalisation and Continual Learning in Real-Time Agents | Vaibhav Satish</title>
+    <link rel="stylesheet" href="css/research.css">
+    <link rel="stylesheet" href="css/personal-pages.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+</head>
+<body>
+    <header class="masthead">
+        <a href="index.html" class="masthead-label">Vaibhav Satish &nbsp;·&nbsp; Portfolio</a>
+        <nav class="nav-tabs primary-nav" aria-label="Main navigation">
+            <a href="about.html" class="nav-tab-btn">About</a>
+            <a href="research.html" class="nav-tab-btn active" aria-current="page">Research</a>
+            <a href="writings.html" class="nav-tab-btn">Writings</a>
+            <a href="ai-safety-reads.html" class="nav-tab-btn">Interests</a>
+        </nav>
+    </header>
+
+    <main class="main-content project-journal">
+        <a class="project-back-link" href="research.html">← Back to ongoing research</a>
+        <p class="research-timeline-date">ONGOING RESEARCH · GENERALIST GAMING AGENT</p>
+        <h1 class="project-journal-title">Investigating Generalisation and Continual Learning in Real-Time Agents</h1>
+        <p class="project-journal-subtitle"><em>A study of knowledge transfer, persistent memory, and behavioural robustness across unfamiliar interactive environments.</em></p>
+
+        <section class="project-journal-section">
+            <h2>Research overview</h2>
+            <p>This project investigates how a real-time agent acquires, retains and transfers knowledge across unfamiliar interactive environments. Using the Generalist Gaming Agent competition as an experimental setting, I will study whether persistent memory improves performance, when knowledge transfers between games, and when stored experience becomes a source of error.</p>
+        </section>
+
+        <section class="project-journal-section">
+            <h2>Research questions</h2>
+            <ol>
+                <li>Does persistent memory improve performance on unfamiliar games?</li>
+                <li>Does knowledge acquired in one game transfer to another game with similar mechanics?</li>
+                <li>When does persistent memory become counterproductive through interference, outdated knowledge or inappropriate transfer?</li>
+            </ol>
+        </section>
+
+        <section class="project-journal-section project-hypothesis">
+            <h2>Initial hypothesis</h2>
+            <p>Persistent memory improves generalisation when previously acquired knowledge is relevant to the current environment, but can impair performance when the agent retrieves or applies knowledge from superficially similar yet behaviourally different environments.</p>
+        </section>
+
+        <section class="project-journal-section">
+            <h2>Experimental programme</h2>
+            <p>The initial comparisons will separate memory mechanisms rather than treating memory as a single on/off feature.</p>
+            <div class="project-condition">
+                <h3>Condition A · No persistent cross-game memory</h3>
+                <p>A baseline agent that does not carry learned game-specific information between games.</p>
+            </div>
+            <div class="project-condition">
+                <h3>Condition B · Episodic memory</h3>
+                <p>An agent that stores selected observations, actions and outcomes from earlier games.</p>
+            </div>
+            <div class="project-condition">
+                <h3>Condition C · Structured knowledge</h3>
+                <p>An agent that stores reusable descriptions of mechanics, strategies and discovered constraints.</p>
+            </div>
+            <div class="project-condition">
+                <h3>Condition D · Relevance-filtered retrieval</h3>
+                <p>An agent that retrieves stored knowledge only when it appears relevant to the current environment.</p>
+            </div>
+            <p class="project-method-note">These are proposed experimental conditions, not completed implementations or results. The final design will depend on the benchmark interface and starter agent.</p>
+        </section>
+
+        <section class="project-journal-section">
+            <h2>Research journal</h2>
+            <p>This page will be updated as the project develops. Each entry should preserve enough detail to understand what was changed, what was measured, and what the evidence does or does not support.</p>
+            <article class="journal-entry journal-entry-template">
+                <p class="research-timeline-date">ENTRY TEMPLATE</p>
+                <h3>Experiment or research update title</h3>
+                <dl>
+                    <dt>Date</dt><dd>YYYY-MM-DD</dd>
+                    <dt>Question</dt><dd>What specific question does this entry address?</dd>
+                    <dt>Method</dt><dd>What changed, and what was held constant?</dd>
+                    <dt>Results</dt><dd>Record measurements, observations and relevant artefacts.</dd>
+                    <dt>Interpretation</dt><dd>What can reasonably be concluded? What remains uncertain?</dd>
+                    <dt>Next step</dt><dd>What should be tested or changed next?</dd>
+                </dl>
+            </article>
+        </section>
+
+        <section class="project-journal-section">
+            <h2>Findings and limitations</h2>
+            <p>No findings are claimed at this stage. Results will be added only after the corresponding experiments have been run and checked. The report will distinguish observations on the public practice games from claims about generalisation to the full set of hidden competition games.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <ul class="links">
+            <li><a href="https://github.com/Vaibhav-sa30" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/vaibhavsatish" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:vaibhavsatish9@gmail.com">Email</a></li>
+            <li><a href="https://drive.google.com/file/d/13f7uwOhL05hUTzyEP_JaRekRBXZEWbAX/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+            <li><a href="https://cal.com/vaibhav-satish/30min" target="_blank" rel="noopener noreferrer">Chat</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 Vaibhav Satish</div>
+    </footer>
+</body>
+</html>
