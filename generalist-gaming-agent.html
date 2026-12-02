@@ -34,7 +34,7 @@
 
         <section class="project-journal-section learning-ropes-section">
             <p class="research-timeline-date" style="font-size: 10px;">Dec 2, 2026 · Initial Notes</p>
-            <div class="interest-empty-state">
+            <div class="interest-empty-state generalist-learning-note">
                 <h3>Learning the Ropes</h3>
                 <p>Learnability factor of an intelligent system is what truly makes it general (I think). What makes us
                     humans smart is not that we are omniscient (which we think an AI should be) but instead our ability
@@ -70,7 +70,7 @@
                         href="https://ale.farama.org/">Atari environments.</a>
 
                     The original weakness persisted though. Models generally learn from carefully constructed training
-                    regimes and struggle with sequentially acquiring unrelated tasks.
+                    regimes and struggle with sequentially acquiring unrelated tasks.</p>
                 <p>
                     2016-21, in the learning-to-learn renaissance, several influential developments happened. <a
                         href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener noreferrer">Elastic Weight
@@ -187,7 +187,7 @@
                         next learning objective.
                 </p>
 
-                <strong>F. Tool-using agents (Can AI improve while being used?)</strong> is currently an active research
+                <p><strong>F. Tool-using agents (Can AI improve while being used?)</strong> is currently an active research
                 direction. Claim is that an AI could potentially adapt its parameters, representations, memory or
                 internal state while solving problems. For example, a model deployed in a factory encounters a machine
                 it has never seen before. Instead of merely describing the unfamiliar machine, the model learns its
@@ -202,9 +202,9 @@
                     memory</a> and <a href="https://arxiv.org/abs/2005.11401" target="_blank"
                     rel="noopener noreferrer">retrieval</a>. This october, a useful survey <a
                     href="https://onlinelibrary.wiley.com/doi/abs/10.1111/exsy.70446">From
-                    Static to Adaptive Inference: A Survey on Test-Time Learning</a>
+                    Static to Adaptive Inference: A Survey on Test-Time Learning</a></p>
 
-                <strong>G. Developmental robotics (Learning like a developing organism)</strong>, build systems that
+                <p><strong>G. Developmental robotics (Learning like a developing organism)</strong>, build systems that
                 develop capabilities through sensorimotor interaction. Instead of starting with an extensive repertoire
                 of programmed behaviours, the robot acquires them through experience. Research here investigates <a
                     href="https://www.sciencedirect.com/science/article/abs/pii/S0079612307640229" target="_blank"
@@ -220,8 +220,7 @@
                     skill acquisition</a>. Humans learn how their own bodies work through interaction. A robot could
                 potentially learn a model of its own body, its actuators and the consequences of its actions. A system
                 that can discover its own capabilities is quite different from one whose capabilities are entirely
-                specified by its designers.
-
+                specified by its designers.</p>
 
                 <p>
                     Now enter, ARC-AGI. If I had to choose one benchmark family to pilot this field with, I would start with ARC-AGI. Developed by François Chollet and collaborators in <a href="https://arxiv.org/pdf/1911.01547" target="_blank" rel="noopener noreferrer">On the Measure of Intelligence (2019)</a>, ARC (Abstraction and Reasoning Corpus) tests whether an AI can infer a new rule from a small number of demonstrations and apply it to an unfamiliar problem. You receive a few input-output grid pairs, you must <em>infer</em> the underlying transformation, you receive a new grid, you must apply the inferred rule. The tasks in this benchmark are designed to be accessible to humans without specialized training. ARC-AGI-2, highest private-evaluation score in the ARC Prize 2025 competition results is 24.03%. Every selected ARC-AGI-2 task was independently solved by at least two human testers. Interesting part of all this is that the leading approaches included test-time training, synthetic data generation, recursive refinement and program synthesis. Another interesting result was the Tiny Recursive Model (TRM), a 7-million-parameter model that achieved 45% on ARC-AGI-1, achieved 8% on ARC-AGI-2. Another approach, SOAR, used evolutionary program synthesis and self-generated learning traces. Researchers are discovering that solving a novel problem need not always require a much larger pretrained model. Iterative refinement and task-specific learning can be powerful alternatives. Caveat though, ARC measures a particular form of abstract problem-solving, not lifelong intelligence. <a href="https://arxiv.org/abs/2601.10904">View the competition report</a>. Solving an unfamiliar puzzle is not equivalent to developing an entirely new skill through months of environmental interaction. So, what would success in ARC benchmark mean? Because ARC primarily tests abstract reasoning and adaptation within a particular family of problems, even a system achieving 100% on ARC would not automatically demonstrate Lifelong learning, continual accumulation of knowledge, learning through physical interaction, autonomous curiosity, self-directed curriculum generation, learning entirely new domains without human intervention, and human-level sample efficiency across arbitrary tasks. A high score still wouldn't mean an AI has learned how to learn in the broader sense. It could have developed sophisticated reasoning strategies specifically suited to ARC. ARC measures an important component of general intelligence, not the entirety of general intelligence. ARC success would be meaningful evidence of fluid intelligence and rapid skill acquisition. ARC-AGI-3 takes this idea further. Unlike traditional ARC puzzles, it introduces interactive environments.The agent must explore an unfamiliar environment. Discover its mechanics. Infer its objectives. Experiment with actions. Remember what it has learned. Develop strategies to accomplish unfamiliar goals.
@@ -239,7 +238,7 @@
                 </p>
 
 
-                <p>So, all and all, I think the field's biggest challenges can be organized into the followin six problems. 
+                <p>So, all and all, I think the field's biggest challenges can be organized into the followin six problems.</p>
                     <ol>
                         <li>Catastrophic forgetting:- Learning something new can destroy previously acquired knowledge. We need systems that accumulate skills without continuously overwriting themselves.</li>
                         
@@ -253,7 +252,6 @@
                         
                         <li>Self-directed improvement:- Can an agent identify what it doesn't know, construct an appropriate experiment, evaluate the result and improve its own learning process?</li>
                     </ol>
-                </p>
                 <p>On top of all this, yet another crucial concern surfaces is on the safety side of things. Which is, how do we know <em>what</em> the system has actually learned? An agent might appear to learn a skill while actually memorizing a particular environment, exploiting a reward function or relying on a narrow shortcut. We also need to distinguish genuine capability acquisition from superficial performance improvements. Take for example, three AI systems. System A: An AI that knows many things (Its capabilities are predominantly acquired during pretraining and post-training. Its deployed behaviour is relatively static). System B: An AI that learns new things (It can acquire skills through interaction, adapt to new environments and preserve what it learns). System C: An AI that improves its own learning process (discovers more efficient learning strategies, generates its own curriculum, improves its experimentation procedures and develops increasingly powerful abstractions). The system C is the one that raises serious safety concerns when goes out of control. What happens when the system's ability to acquire capabilities improves faster than our ability to understand, evaluate and control those capabilities? Most of the following concerns don't even require the system to be superintelligent or AGI-like intelligent. They can arise in systems that are still far from human-level intelligence.
                     <ol>
                         <li>Instrumental Convergence: What if learning more efficiently becomes an instrumentally useful objective?</li>
@@ -263,7 +261,6 @@
                         <li>Evaluations: Can we distinguish genuine learning from memorization and benchmark exploitation?</li>
                         <li>Corrigibility: Can a system remain amenable to correction while continually updating itself? An endless chase.</li>
                     </ol>
-                </p>
 
                 <p>
                     <strong>Where is the field planning to go?</strong> 
@@ -278,9 +275,9 @@
                         rel="noopener noreferrer">Kaggle competition page</a> and the organisers' <a
                         href="https://generalistgaming.org/" target="_blank" rel="noopener noreferrer">benchmark
                         website</a> are communicating that this is about building a system that can encounter different
-                    rules, objectives, visual layouts and controls and still make useful decisions.
-                    
-                    
+                    rules, objectives, visual layouts and controls and still make useful decisions.</p>
+                <p>
+                                        
                     
                     
                     For a broader map of this research area, I have also added <a
@@ -289,7 +286,8 @@
                         href="https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games" target="_blank"
                         rel="noopener noreferrer">living research collection</a> to my reading list. The survey is
                     separating the problem into data, models, agent harnesses and benchmarks, since a game-playing agent
-                    is more than just a model. An agent designed for one game can learn that a particular button makes
+                    is more than just a model.</p>
+                <p>An agent designed for one game can learn that a particular button makes
                     its character jump, that a certain visual object is dangerous, or that a sequence of actions
                     produces a reward. But those assumptions may become useless when the next game begins. A generalist
                     agent must work out what kind of situation it is in, interpret unfamiliar information and adapt
@@ -335,7 +333,8 @@
                     knowledge or representations acquired in one task can improve performance on another. But transfer
                     is not automatically beneficial. If two games look similar but require opposite strategies, reusing
                     the first game's policy may mislead the agent. This is negative transfer: previous knowledge makes
-                    the new task harder rather than easier. Continual learning adds a sequential dimension. Instead of
+                    the new task harder rather than easier.</p>
+                <p>Continual learning adds a sequential dimension. Instead of
                     learning once and then being tested on a fixed collection, a system encounters tasks over time and
                     is expected to accumulate useful knowledge while remaining able to adapt. A well-known problem is
                     catastrophic forgetting, where learning a new task damages performance on an earlier one. The
@@ -343,11 +342,13 @@
                         rel="noopener noreferrer">Overcoming Catastrophic Forgetting in Neural Networks</a> by
                     Kirkpatrick and colleagues is a useful starting point for understanding this challenge. A broader
                     introduction is provided by <a href="https://arxiv.org/abs/2302.00487" target="_blank"
-                        rel="noopener noreferrer">A Comprehensive Survey of Continual Learning</a>. I do not need to
+                        rel="noopener noreferrer">A Comprehensive Survey of Continual Learning</a>.</p>
+                <p>I do not need to
                     master every family of continual-learning algorithms to make progress, but I do need to understand
                     the tension often described as stability versus plasticity: an agent must retain knowledge that
                     remains useful while staying flexible enough to learn when the next task is different. My project
-                    narrows this broad problem to persistent memory and cross-game knowledge reuse. Persistent memory
+                    narrows this broad problem to persistent memory and cross-game knowledge reuse.</p>
+                <p>Persistent memory
                     means that some information survives beyond the current decision or game and can influence later
                     behaviour. Episodic memory might preserve records of particular experiences: what the agent saw,
                     what it tried and what happened. More structured or semantic memory might store generalised
@@ -356,7 +357,8 @@
                     human-like memory architecture. The important questions are what information should be retained, how
                     it should be represented and when it should be retrieved. Keeping everything is not necessarily
                     intelligent. A memory such as "holding the right arrow helped in the previous game" may be actively
-                    harmful if the current game uses a similar layout but assigns a different meaning to that control. I
+                    harmful if the current game uses a similar layout but assigns a different meaning to that control.</p>
+                <p>I
                     am therefore interested not only in whether memory improves performance, but also in when it becomes
                     a liability through irrelevant retrieval, outdated information or interference. One recent paper
                     that connects closely to this question is <a href="https://arxiv.org/abs/2604.27003" target="_blank"
@@ -365,7 +367,8 @@
                     make the continual-learning problem disappear: old and new experiences compete during retrieval, and
                     the representation and organisation of memories affect whether they transfer usefully. The authors
                     report that abstract procedural memories transferred more reliably than detailed trajectories in
-                    their evaluated settings, while negative transfer particularly harmed harder cases. This gives me a
+                    their evaluated settings, while negative transfer particularly harmed harder cases.</p>
+                <p>This gives me a
                     concrete question to carry into my own work: perhaps storing more experience is less important than
                     storing the right abstraction and retrieving it under the right conditions. A further resource is <a
                         href="https://openreview.net/attachment?id=MSXbrNExax&name=pdf" target="_blank"
@@ -381,16 +384,19 @@
                     relying only on average performance. That is a methodological warning I want to carry into this
                     project. The survey <a href="https://doi.org/10.1145/3705725" target="_blank"
                         rel="noopener noreferrer">Recent Advances of Foundation Language Models-based Continual
-                        Learning</a> also maps parameter-based and external-memory approaches. For memory design
+                        Learning</a> also maps parameter-based and external-memory approaches.</p>
+                <p>For memory design
                     specifically, <a href="https://doi.org/10.1145/3748302" target="_blank" rel="noopener noreferrer">A
                         Survey on the Memory Mechanism of Large Language Model-based Agents</a> provides a taxonomy of
-                    memory sources, forms, operations and evaluation methods. I also want to compare memory that stores
+                    memory sources, forms, operations and evaluation methods.</p>
+                <p>I also want to compare memory that stores
                     experience with systems that turn experience into reusable skills: <a
                         href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener noreferrer">Voyager</a>
                     maintains an expanding skill library in Minecraft, while <a href="https://arxiv.org/abs/2308.10144"
                         target="_blank" rel="noopener noreferrer">ExpeL</a> extracts lessons from successful and failed
                     trajectories. These are adjacent examples, not evidence that the same methods will work here. These
-                    papers are an initial reading map, not evidence that my proposed experiment is novel. The
+                    papers are an initial reading map, not evidence that my proposed experiment is novel.</p>
+                <p>The
                     competition itself is already designed to evaluate real-time generalist gaming and continual
                     learning, so I need to understand what it measures before claiming that my project adds something
                     new. The organisers list the benchmark paper as <em>Evaluating Real-Time Generalist Gaming Agents
@@ -398,14 +404,16 @@
                         href="https://generalistgaming.org/" target="_blank" rel="noopener noreferrer">official
                         homepage</a>; the full paper is described there as forthcoming. I will check that page for the
                     paper rather than infer its contents from its title. Alongside the literature, I have started
-                    identifying public Kaggle notebooks as practical case studies. Two initial examples are <a
+                    identifying public Kaggle notebooks as practical case studies.</p>
+                <p>Two initial examples are <a
                         href="https://www.kaggle.com/code/evgendvorkin/generalist-gaming-agent" target="_blank"
                         rel="noopener noreferrer">Generalist Gaming Agent by evgendvorkin</a> and <a
                         href="https://www.kaggle.com/code/dennis6886/gga-agent-qwen-actor-and-background-coach"
                         target="_blank" rel="noopener noreferrer">GGA Agent | Qwen actor and background coach by
                         dennis6886</a>. The second title suggests an actor-and-coach arrangement involving Qwen, which
                     is an interesting design direction to investigate: perhaps one component handles frequent action
-                    selection while another provides slower strategic guidance. But a title is not enough to establish
+                    selection while another provides slower strategic guidance.</p>
+                <p>But a title is not enough to establish
                     how a notebook works, and I have not yet been able to inspect the code cells through the accessible
                     public page view. I am recording these as identified reading targets, not pretending that I have
                     completed a technical review. When I can inspect their contents, I want to trace how each system
@@ -415,7 +423,8 @@
                     performance under the benchmark's evaluation; it would not by itself explain why the agent performed
                     well, whether it generalises robustly, or whether a particular memory mechanism caused the
                     improvement. Public notebooks are engineering artefacts to learn from, not proof that every design
-                    choice is sound. This is why I want to reproduce a baseline before making architectural changes.
+                    choice is sound.</p>
+                <p>This is why I want to reproduce a baseline before making architectural changes.
                     Without a working reference point, I cannot reliably tell whether a modification helped, whether I
                     broke the interface or whether a score difference came from some unrelated change. A useful
                     comparison for real-time, multiworld interaction is Google DeepMind's <a
@@ -452,21 +461,25 @@
                     four games as proof of generalisation to every hidden game. I want to track individual game scores,
                     game order, memory contents, retrieval decisions, runtime and failure cases, rather than relying
                     exclusively on one aggregate number. Where possible, repeated runs or controlled sequences will help
-                    prevent a single lucky outcome from becoming a research conclusion. My role here is not to become a
+                    prevent a single lucky outcome from becoming a research conclusion.</p>
+                <p>My role here is not to become a
                     full-time game-AI engineer. AI Safety remains my primary direction, and this project must fit
                     alongside it. I see myself contributing as an observer, note-maker, tinkerer, evaluator and careful
                     interpreter of results: learning enough of the technical setup to ask useful questions, inspecting
                     existing work, reproducing a baseline, testing a small number of ideas and documenting what happened
-                    without inflating the significance of the result. My immediate sequence is to finish reading the
+                    without inflating the significance of the result.</p>
+                <p>My immediate sequence is to finish reading the
                     competition documentation, inspect the starter notebook and its input/output contract, run the
                     unmodified baseline, and record what happens on the four practice games. After that I can review
                     selected public notebooks in detail, compare their design choices with my research questions and
                     decide which single memory-related intervention is worth testing first. Each experiment should have
-                    a clear question, a comparison condition and a record of what changed. Failed approaches should
+                    a clear question, a comparison condition and a record of what changed.</p>
+                <p>Failed approaches should
                     remain in the journal because they can reveal where my assumptions were wrong; a negative result is
                     useful if the experiment was capable of distinguishing between explanations. The eventual
                     contribution may be modest: a careful comparison, a reproducible implementation, a useful failure
-                    analysis or a clearer way of evaluating memory-mediated transfer. That is acceptable. I would rather
+                    analysis or a clearer way of evaluating memory-mediated transfer. That is acceptable.</p>
+                <p>I would rather
                     produce a small result whose limits I understand than a complicated agent whose score I cannot
                     explain. For now, learning the ropes means understanding what the benchmark measures, what existing
                     approaches are trying to achieve and where a focused investigation of memory and generalisation
