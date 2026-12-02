@@ -97,24 +97,193 @@
                     advance the integration of perception, language understanding, and robotic action, enabling greater
                     transfer across tasks and environments.
 
-              
-                    <strong> 2022–2026, pretrained models --> adaptive agents.</strong> Foundation models provided broad initial capabilities. Test-time compute and reasoning allowed more extensive problem-solving. Tool-using agents can interact with external environments. Memory systems allow experience to persist between sessions. Online reinforcement learning and test-time training investigate adaptation after deployment. Open-ended learning and autonomous curriculum generation investigate how agents might acquire increasingly complex skills. Here are a few survey papers I found on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11027131/">Advancing autonomy through lifelong learning: a survey of autonomous intelligent systems</a>, <a href="https://xplorestaging.ieee.org/document/10684017">When Meta-Learning Meets Online and Continual Learning: A Survey</a>, and <a href="https://xplorestaging.ieee.org/document/9428530">Meta-Learning in Neural Networks: A Survey</a>
+
+                    <strong> 2022–2026, pretrained models --> adaptive agents.</strong> Foundation models provided broad
+                    initial capabilities. Test-time compute and reasoning allowed more extensive problem-solving.
+                    Tool-using agents can interact with external environments. Memory systems allow experience to
+                    persist between sessions. Online reinforcement learning and test-time training investigate
+                    adaptation after deployment. Open-ended learning and autonomous curriculum generation investigate
+                    how agents might acquire increasingly complex skills. Here are a few useful survey papers I found:-
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11027131/">Advancing autonomy through lifelong
+                        learning: a survey of autonomous intelligent systems</a>, <a
+                        href="https://xplorestaging.ieee.org/document/10684017">When Meta-Learning Meets Online and
+                        Continual Learning: A Survey</a>, and <a
+                        href="https://xplorestaging.ieee.org/document/9428530">Meta-Learning in Neural Networks: A
+                        Survey</a>
+                </p>
+
+                <p>
+                    At current times, there are essentially 7 major research directions. <strong> A. Meta-learning
+                        (Learning how to learn)</strong>, in traditional ML where we give model a dataset, train it to
+                    perform a task, and then evaluate its performance, Meta-Learning instead gives a model many learning
+                    problems -> let it discover patterns in how those problems can be learned -> optimize it to become
+                    better at learning new problems. <a href="https://arxiv.org/abs/1703.03400"> MAML (Model-Agnostic
+                        Meta-Learning) by Finn, Abbeel and Levine (2017)</a>, trains the robot to adapt its walking
+                    policy quickly when encountering a new surface. In ordinary learning, the objective would be to
+                    acquire a capability (the walking capability per se). Here, the objective is to acquire an
+                    initialization or learning procedure that makes acquiring capabilities easier. Meta-learning has
+                    produced impressive results in few-shot classification, robotics and reinforcement learning. But
+                    scaling it into a broadly capable, reliable, lifelong learning mechanism is still a challenge.
+                    <strong>B. Continual learning (Can an AI keep learning throughout its lifetime?)</strong> actually
+                    addresses one of the most fundamental problems in machine learning, the catastrophic forgetting. An
+                    AI that learns maths, then programming, then physics, then robotics. After learning robotics, does
+                    it still remember how to program? Does learning physics interfere with mathematics? Neural nets can
+                    overwrite previously useful parameter configurations when trained on new data. There are now several
+                    families of solutions. EWC, Protect parameters important to previous tasks; Experience replay,
+                    Revisit examples from earlier tasks; Progressive networks,Allocate new network capacity for new
+                    tasks; Parameter-efficient adaptation, Learn new tasks using smaller adaptable components; Dynamic
+                    architectures Expand or modify model structure as needed. One important paper here is <a
+                        href="https://arxiv.org/abs/1612.00796">Kirkpatrick et al. (2017), Overcoming Catastrophic
+                        Forgetting in Neural Networks</a>. There is substantial progress in controlled
+                    continual-learning settings. Continual learning in a changing, open-ended world is much harder than
+                    sequentially learning a fixed collection of benchmark tasks. <a
+                        href="https://www.sciencedirect.com/science/article/pii/S0893608025011074"> A March 2026
+                        systematic review</a> covering research from 2010–2025 illustrates how broad this field has
+                    become.
+                    <strong>C. In-context learning (Learning without changing weights)</strong> is one of the most
+                    interesting developments associated with LLMs. If I give GPT a task it has never encountered, given
+                    precisely some form (context). It may correctly infer the relationship and give correct answer. This
+                    is called in-context learning (ICL). The model has acquired an ability to adapt its behaviour.
+                    However, the model has not necessarily acquired a <em>persistent</em> new skill. That is, it may
+                    solve a problem during one conversation and fail to retain that capability in another. If we turn
+                    temporary adaptation into persistent learning, we'd be connecting in-context learning to memory,
+                    continual learning, test-time training and online adaptation. <strong> D. Reinforcement learning
+                        (Learning through interaction)</strong>, the learning through interacting in an environment. The
+                    agent observes its environment, chooses an action, receives feedback, updates its behaviour, and
+                    repeats. The central insight being that the agent need not be given the correct answer to every
+                    situation. It can discover useful behaviour through interaction. Research areas include model-free
+                    reinforcement learning, model-based reinforcement learning, exploration and intrinsic motivation,
+                    hierarchical reinforcement learning, meta-reinforcement learning, and offline-to-online
+                    reinforcement learning. A particularly important diference to note is between learning a policy for
+                    a <em>particular</em> environment and learning reusable skills that <em>transfer</em> across
+                    environments. For instance, learning to manipulate an object should ideally help an agent manipulate
+                    other objects, rather than requiring it to start from scratch every time. Currently, agents can
+                    learn sophisticated behaviours in constrained simulations and increasingly complex physical
+                    environments. But sample efficiency, transfer, safety and robust learning in the real world is still
+                    a significant obstacles. <strong>
+
+                        <strong>E. Open-ended learning (Can an AI continually discover new things to
+                            learn?)</strong> asks whether an agent can continually discover new challenges, develop
+                        new skills and create increasingly complex learning opportunities. Major research concepts
+                        include <a href="https://doi.org/10.1016/S0004-3702(03)00074-5" target="_blank"
+                            rel="noopener noreferrer">intrinsic motivation</a>, <a
+                            href="https://doi.org/10.1016/j.cognition.2006.06.004" target="_blank"
+                            rel="noopener noreferrer">curiosity-driven exploration</a>, <a
+                            href="https://arxiv.org/abs/2012.09830" target="_blank"
+                            rel="noopener noreferrer">goal-conditioned learning</a>, <a
+                            href="https://www.jmlr.org/papers/volume23/21-0808/21-0808.pdf" target="_blank"
+                            rel="noopener noreferrer">automatic curriculum generation</a>, <a
+                            href="https://arxiv.org/abs/1504.04909" target="_blank"
+                            rel="noopener noreferrer">quality-diversity algorithms</a>, <a
+                            href="https://arxiv.org/abs/2003.10619" target="_blank"
+                            rel="noopener noreferrer">unsupervised environment design</a>, and <a
+                            href="https://arxiv.org/abs/1703.05407" target="_blank"
+                            rel="noopener noreferrer">self-play</a> and <a href="https://arxiv.org/abs/1703.03864"
+                            target="_blank" rel="noopener noreferrer">evolutionary search</a>.
+
+                        Priority should be given to activities where it is improvising, instead of simply choosing easy
+                        or maximally rewarding tasks. This is the space where researchers are currently pondering how an
+                        artificial system might become increasingly capable without a human explicitly specifying every
+                        next learning objective.
+                </p>
+
+                <strong>F. Tool-using agents (Can AI improve while being used?)</strong> is currently an active research
+                direction. Claim is that an AI could potentially adapt its parameters, representations, memory or
+                internal state while solving problems. For example, a model deployed in a factory encounters a machine
+                it has never seen before. Instead of merely describing the unfamiliar machine, the model learns its
+                operating characteristics through observations and safe experiments. Several approaches like <a
+                    href="https://arxiv.org/abs/1909.13231" target="_blank" rel="noopener noreferrer">Test-time training
+                    (TTT)</a>, <a href="https://arxiv.org/abs/2006.10726" target="_blank"
+                    rel="noopener noreferrer">Test-time adaptation (TTA)</a>, <a
+                    href="https://jmlr.org/papers/volume26/24-0439/24-0439.pdf" target="_blank"
+                    rel="noopener noreferrer">Online learning</a>, <a href="https://arxiv.org/abs/2206.01629"
+                    target="_blank" rel="noopener noreferrer">Online reinforcement learning</a>, <a
+                    href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer">Adaptive
+                    memory</a> and <a href="https://arxiv.org/abs/2005.11401" target="_blank"
+                    rel="noopener noreferrer">retrieval</a>. This october, a useful survey <a
+                    href="https://onlinelibrary.wiley.com/doi/abs/10.1111/exsy.70446">From
+                    Static to Adaptive Inference: A Survey on Test-Time Learning</a>
+
+                <strong>G. Developmental robotics (Learning like a developing organism)</strong>, build systems that
+                develop capabilities through sensorimotor interaction. Instead of starting with an extensive repertoire
+                of programmed behaviours, the robot acquires them through experience. Research here investigates <a
+                    href="https://www.sciencedirect.com/science/article/abs/pii/S0079612307640229" target="_blank"
+                    rel="noopener noreferrer">sensorimotor coordination</a>, <a href="https://arxiv.org/abs/2011.12860"
+                    target="_blank" rel="noopener noreferrer">learning body dynamics</a>, <a
+                    href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6904889/" target="_blank"
+                    rel="noopener noreferrer">object permanence</a>, <a href="https://arxiv.org/abs/1906.05512"
+                    target="_blank" rel="noopener noreferrer">causal discovery</a>, <a
+                    href="https://arxiv.org/abs/1804.06373" target="_blank" rel="noopener noreferrer">self-supervised
+                    perception</a>, <a href="https://arxiv.org/abs/1808.04355" target="_blank"
+                    rel="noopener noreferrer">curiosity-driven exploration</a>, and <a
+                    href="https://arxiv.org/abs/2011.12860" target="_blank" rel="noopener noreferrer">developmental
+                    skill acquisition</a>. Humans learn how their own bodies work through interaction. A robot could
+                potentially learn a model of its own body, its actuators and the consequences of its actions. A system
+                that can discover its own capabilities is quite different from one whose capabilities are entirely
+                specified by its designers.
+
+
+                <p>
+                    Now enter, ARC-AGI. If I had to choose one benchmark family to pilot this field with, I would start with ARC-AGI. Developed by François Chollet and collaborators in <a href="https://arxiv.org/pdf/1911.01547" target="_blank" rel="noopener noreferrer">On the Measure of Intelligence (2019)</a>, ARC (Abstraction and Reasoning Corpus) tests whether an AI can infer a new rule from a small number of demonstrations and apply it to an unfamiliar problem. You receive a few input-output grid pairs, you must <em>infer</em> the underlying transformation, you receive a new grid, you must apply the inferred rule. The tasks in this benchmark are designed to be accessible to humans without specialized training. ARC-AGI-2, highest private-evaluation score in the ARC Prize 2025 competition results is 24.03%. Every selected ARC-AGI-2 task was independently solved by at least two human testers. Interesting part of all this is that the leading approaches included test-time training, synthetic data generation, recursive refinement and program synthesis. Another interesting result was the Tiny Recursive Model (TRM), a 7-million-parameter model that achieved 45% on ARC-AGI-1, achieved 8% on ARC-AGI-2. Another approach, SOAR, used evolutionary program synthesis and self-generated learning traces. Researchers are discovering that solving a novel problem need not always require a much larger pretrained model. Iterative refinement and task-specific learning can be powerful alternatives. Caveat though, ARC measures a particular form of abstract problem-solving, not lifelong intelligence. <a href="https://arxiv.org/abs/2601.10904">View the competition report</a>. Solving an unfamiliar puzzle is not equivalent to developing an entirely new skill through months of environmental interaction. So, what would success in ARC benchmark mean? Because ARC primarily tests abstract reasoning and adaptation within a particular family of problems, even a system achieving 100% on ARC would not automatically demonstrate Lifelong learning, continual accumulation of knowledge, learning through physical interaction, autonomous curiosity, self-directed curriculum generation, learning entirely new domains without human intervention, and human-level sample efficiency across arbitrary tasks. A high score still wouldn't mean an AI has learned how to learn in the broader sense. It could have developed sophisticated reasoning strategies specifically suited to ARC. ARC measures an important component of general intelligence, not the entirety of general intelligence. ARC success would be meaningful evidence of fluid intelligence and rapid skill acquisition. ARC-AGI-3 takes this idea further. Unlike traditional ARC puzzles, it introduces interactive environments.The agent must explore an unfamiliar environment. Discover its mechanics. Infer its objectives. Experiment with actions. Remember what it has learned. Develop strategies to accomplish unfamiliar goals.
+                
+                </p>
+                <p>
+                    I played ARC-AGI-3 Task ls20 Public Demo. As a human, I find these tasks fairly easy to understand, taking less than a minute to grasp the objective of the game. Each level introduces a new artifact to understand. One has to figure out how to interact with it, what its effects were, and how it related to the overall goal. The game provides immediate feedback to your actions, allowing you to learn from your mistakes and refine your approach. 
+                </p>
+
+                <p>
+                    In a 2025 paper in Nature Machine Intelligence, titled <a href="https://www.nature.com/articles/s42256-025-00983-2">Preserving and combining knowledge in robotic lifelong reinforcement learning</a>, the researchers propose a framework in which an embodied agent accumulates knowledge from a continuous stream of tasks and subsequently recombines its acquired knowledge to solve longer-horizon tasks. So, instead of training a robot for one isolated task, the objective is to preserve and reuse skills acquired through previous experiences. Although not an evidence, it is still a meaningful step towards achieving human-like developmental learning.
+                </p>
+
+                <p>LLMs are beginning to be studied as continual learners. In a 2026 paper <a href="https://arxiv.org/abs/2607.07847">When Does Continual Learning Require Learning?</a>, authors argue that continual learning should be evaluated as an increase in competence as the world changes, rather than simply as a memory-management problem. They compare prompting, supervised fine-tuning, reinforcement learning and context-compression approaches. Findings are instructive. Prompt-based methods can adapt quickly but may struggle with future tasks. Distillation can accumulate knowledge more stably but may struggle to update outdated information. Context compression improves efficiency without necessarily improving the ability to learn new tasks. Online reinforcement learning can adapt effectively, but noisy rewards is still a problem. Perhaps the most important result is that different kinds of change require different learning mechanisms.
                 </p>
 
 
-                ARC AGI paragraph </p>
-                <p style="font-size: 13.5px;">So, kaggle launched a new comp and it dared to hide it from me for a solid
-                    week (recieved comp launch mail on 1st Dec). Anyways, after a bit of digging I have learned so far
-                    that Generalist Agent Research Collective (GARC), the competition where it is from, is basically
-                    asking participants to build one agent that can play unfamiliar games. Anything for AGI. The
+                <p>So, all and all, I think the field's biggest challenges can be organized into the followin six problems. 
+                    <ol>
+                        <li>Catastrophic forgetting:- Learning something new can destroy previously acquired knowledge. We need systems that accumulate skills without continuously overwriting themselves.</li>
+                        
+                        <li>Exploration:- How does an agent decide what to explore? Random exploration is inefficient, and human-provided tasks limit autonomy.</li>
+                        
+                        <li>Generalization and transfer:- Learning one skill does not guarantee that the agent can apply it elsewhere. We need reusable abstractions, not merely task-specific solutions.</li>
+                        
+                        <li>Feedback and evaluation:- What tells an agent that it has learned something correctly? Incorrect reward signals can reinforce undesirable behaviours.</li>
+
+                        <li>Learning efficiency:- Humans often learn new concepts with surprisingly few examples. Current deep learning systems can require enormous quantities of data, compute and interaction.</li>
+                        
+                        <li>Self-directed improvement:- Can an agent identify what it doesn't know, construct an appropriate experiment, evaluate the result and improve its own learning process?</li>
+                    </ol>
+                </p>
+                <p>On top of all this, yet another crucial concern surfaces is on the safety side of things. Which is, how do we know <em>what</em> the system has actually learned? An agent might appear to learn a skill while actually memorizing a particular environment, exploiting a reward function or relying on a narrow shortcut. We also need to distinguish genuine capability acquisition from superficial performance improvements. Take for example, three AI systems. System A: An AI that knows many things (Its capabilities are predominantly acquired during pretraining and post-training. Its deployed behaviour is relatively static). System B: An AI that learns new things (It can acquire skills through interaction, adapt to new environments and preserve what it learns). System C: An AI that improves its own learning process (discovers more efficient learning strategies, generates its own curriculum, improves its experimentation procedures and develops increasingly powerful abstractions). The system C is the one that raises serious safety concerns when goes out of control. What happens when the system's ability to acquire capabilities improves faster than our ability to understand, evaluate and control those capabilities? Most of the following concerns don't even require the system to be superintelligent or AGI-like intelligent. They can arise in systems that are still far from human-level intelligence.
+                    <ol>
+                        <li>Instrumental Convergence: What if learning more efficiently becomes an instrumentally useful objective?</li>
+                        <li>Reward hacking: What if a learning agent exploit its feedback mechanism instead of acquiring the intended skill?</li>
+                        <li>Deceptive alignment: What if a continually learning system strategically manage what it reveals about its acquired capabilities?</li>
+                        <li>Interpretability: Can we identify where and how new capabilities are represented?</li>
+                        <li>Evaluations: Can we distinguish genuine learning from memorization and benchmark exploitation?</li>
+                        <li>Corrigibility: Can a system remain amenable to correction while continually updating itself? An endless chase.</li>
+                    </ol>
+                </p>
+
+                <p>
+                    <strong>Where is the field planning to go?</strong> 
+                    No single coordinated roadmap. TThough, I see several converging research trajectories. The field is moving towards combining foundation models as initial knowledge and inductive biases, reinforcement learning for interaction and feedback, meta-learning for faster adaptation, continual learning for persistent knowledge acquisition, external memory and reusable skill libraries, intrinsic motivation for autonomous exploration, and automated evaluation for verifying acquired capabilities. It might not necessarily mean finding one algorithm that does all seven. It may be designing architectures where these mechanisms complement one another.
+                </p>
+
+                    <p style="font-size: 13.5px;">On Nov 24th this year, kaggle launched a new competition named <a href="https://www.kaggle.com/competitions/generalist-gaming-agent" target="_blank" rel="noopener noreferrer">Generalist Gaming Agent</a> and it dared to hide it from me for a solid week (recieved comp launch mail on 1st Dec). Anyways, after a bit of digging I have learned so far
+                    that Generalist Agent Research Collective (GARC) is an org focusing on building AI agents that can generalise across unfamiliar environments. The competition is basically asking participants to build one agent that can play unfamiliar games. The
                     organisers describe a benchmark of 32 games across more than ten genres, with four public practice
                     games and the remaining games held back for evaluation. The <a
                         href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview" target="_blank"
                         rel="noopener noreferrer">Kaggle competition page</a> and the organisers' <a
                         href="https://generalistgaming.org/" target="_blank" rel="noopener noreferrer">benchmark
                         website</a> are communicating that this is about building a system that can encounter different
-                    rules, objectives, visual layouts and controls and still make useful decisions. We have been doing
-                    this since long time now. For a broader map of this research area, I have also added <a
+                    rules, objectives, visual layouts and controls and still make useful decisions.
+                    
+                    
+                    
+                    
+                    For a broader map of this research area, I have also added <a
                         href="https://arxiv.org/abs/2605.09965" target="_blank" rel="noopener noreferrer">Towards
                         Generalist Game Agents: A Survey of Foundation Models in Virtual Worlds</a> and its <a
                         href="https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games" target="_blank"
