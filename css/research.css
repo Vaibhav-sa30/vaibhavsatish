@@ -1267,3 +1267,68 @@ h1, h2, h3 {
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
+
+/* Generalist gaming agent research note: consistent paragraph and section rhythm. */
+.generalist-learning-note {
+  margin-top: 0.65rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.generalist-learning-note > h3 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.generalist-learning-note > p {
+  margin: 0 0 0.9rem;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.generalist-learning-note > p:last-child {
+  margin-bottom: 0;
+}
+
+.generalist-learning-note strong {
+  display: block;
+  margin: 1.15rem 0 0.35rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.generalist-learning-note ol {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.45rem;
+  color: var(--ink-muted);
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.generalist-learning-note li {
+  padding-left: 0.2rem;
+  margin: 0.35rem 0;
+}
+
+.generalist-learning-note a {
+  color: var(--accent2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .generalist-learning-note {
+    padding: 0.9rem;
+    line-height: 1.6;
+  }
+}
