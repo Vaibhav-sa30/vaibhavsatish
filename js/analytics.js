@@ -1,7 +1,7 @@
 /*
  * Privacy-conscious portfolio analytics.
  * Replace the placeholder with the PostHog project token from Project Settings.
- * This is a public project token, not a secret. Never put a personal API key here.
+ * This public project token is safe to expose in browser code. Never put a personal API key here.
  */
 (() => {
   const POSTHOG_PROJECT_TOKEN = "YOUR_POSTHOG_PROJECT_TOKEN";
@@ -10,32 +10,7 @@
     return;
   }
 
-  (function (d, w) {
-    if (w.posthog) return;
-    const ph = w.posthog = w.posthog || [];
-    ph._i = [];
-    ph.init = function (token, config, name) {
-      function proxy(target, method) {
-        const parts = method.split(".");
-        if (parts.length === 2) target = target[parts[0]];
-        target[parts[parts.length - 1]] = function () {
-          target.push([method].concat(Array.prototype.slice.call(arguments)));
-        };
-      }
-      const script = d.createElement("script");
-      script.type = "text/javascript";
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.src = config.api_host.replace(/\/$/, "") + "/static/array.js";
-      const first = d.getElementsByTagName("script")[0];
-      first.parentNode.insertBefore(script, first);
-      const methods = "capture identify alias people.set people.set_once people.unset reset opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing get_distinct_id getGroups get_session_id startSessionRecording stopSessionRecording".split(" ");
-      ph._i.push([token, config, name]);
-      ph.people = ph.people || [];
-      methods.forEach(method => proxy(ph, method));
-      ph.init = function (t, c, n) { ph._i.push([t, c, n]); };
-    };
-  })(document, window);
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],o="capture identify alias people.set people.set_once reset get_distinct_id get_session_id opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 
   window.posthog.init(POSTHOG_PROJECT_TOKEN, {
     api_host: "https://eu.i.posthog.com",
@@ -45,10 +20,11 @@
     persistence: "localStorage",
     person_profiles: "identified_only",
     disable_session_recording: true,
-    respect_dnt: true
+    respect_dnt: true,
+    defaults: "2026-08-30"
   });
 
-  // Track outbound destinations without query strings, fragments, or visitor data.
+  // Record outbound destinations without query strings, fragments, or visitor data.
   document.addEventListener("click", event => {
     const anchor = event.target.closest("a[href]");
     if (!anchor || !window.posthog) return;
@@ -74,7 +50,7 @@
     window.posthog.capture("outbound_link_clicked", properties);
 
     const haystack = (text + " " + safeUrl).toLowerCase();
-    if (/\bcv\b|resume/.test(haystack)) window.posthog.capture("cv_clicked", properties);
+    if (/\\bcv\\b|resume/.test(haystack)) window.posthog.capture("cv_clicked", properties);
     if (haystack.includes("linkedin.com")) window.posthog.capture("linkedin_clicked", properties);
     if (haystack.includes("substack.com")) window.posthog.capture("substack_clicked", properties);
     if (haystack.includes("github.com")) window.posthog.capture("github_clicked", properties);
