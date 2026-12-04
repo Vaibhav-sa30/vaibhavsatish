@@ -34,12 +34,13 @@ async function query(name, sql) {
   return payload.results || [];
 }
 
-const [overview, pages, sources, clicks, keyClicks] = await Promise.all([
+const [overview, pages, sources, clicks, keyClicks, timeOnPage] = await Promise.all([
   query("daily overview", `SELECT countIf(event = '$pageview') AS pageviews, uniqExactIf(distinct_id, event = '$pageview') AS visitors, countIf(event = 'outbound_link_clicked') AS outbound_clicks FROM events WHERE ${where}`),
   query("top pages", `SELECT properties.$pathname AS path, count() AS views, uniqExact(distinct_id) AS visitors FROM events WHERE event = '$pageview' AND ${where} GROUP BY path ORDER BY views DESC LIMIT 8`),
   query("traffic sources", `SELECT properties.$referring_domain AS source, count() AS views FROM events WHERE event = '$pageview' AND ${where} GROUP BY source ORDER BY views DESC LIMIT 8`),
   query("outbound links", `SELECT properties.link_text AS label, properties.link_domain AS domain, properties.link_url AS url, count() AS clicks FROM events WHERE event = 'outbound_link_clicked' AND ${where} GROUP BY label, domain, url ORDER BY clicks DESC LIMIT 10`),
-  query("important clicks", `SELECT event, count() AS clicks FROM events WHERE event IN ('cv_clicked','linkedin_clicked','substack_clicked','github_clicked') AND ${where} GROUP BY event ORDER BY clicks DESC`)
+  query("important clicks", `SELECT event, count() AS clicks FROM events WHERE event IN ('cv_clicked','linkedin_clicked','substack_clicked','github_clicked') AND ${where} GROUP BY event ORDER BY clicks DESC`),
+  query("average time on page", `SELECT properties.$prev_pageview_pathname AS path, round(avg(properties.$prev_pageview_duration), 1) AS avg_seconds FROM events WHERE event = '$pageleave' AND properties.$prev_pageview_duration IS NOT NULL AND ${where} GROUP BY path ORDER BY avg_seconds DESC LIMIT 8`)
 ]);
 
 const [summary = [0, 0, 0]] = overview;
@@ -54,6 +55,7 @@ const pageRows = rows(pages).map(([path, views, users]) => [path || "/", views, 
 const sourceRows = rows(sources).map(([source, views]) => [source || "Direct / unknown", views]);
 const clickRows = rows(clicks).map(([label, domain, url, count]) => [label || "(unlabelled)", domain || "", url || "", count]);
 const keyRows = rows(keyClicks).map(([event, count]) => [String(event).replace("_clicked", "").replaceAll("_", " "), count]);
+const timeRows = rows(timeOnPage).map(([path, seconds]) => [path || "/", String(seconds) + "s"]);
 
 const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#222;max-width:720px;margin:auto;padding:24px">
   <h1 style="font-size:22px">Portfolio traffic — ${range.label}</h1>
@@ -62,6 +64,7 @@ const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;col
     ${[["Unique visitors",visitors],["Page views",pageviews],["Outbound clicks",outboundClicks]].map(([label,value]) => `<div style="background:#f4f5f6;border-radius:8px;padding:16px;min-width:140px"><div style="font-size:12px;color:#666">${label}</div><div style="font-size:28px;font-weight:bold">${value}</div></div>`).join("")}
   </div>
   <h2 style="font-size:17px;margin-top:28px">Most viewed pages</h2>${table(["Page","Views","Visitors"],pageRows)}
+  <h2 style="font-size:17px">Average time on page</h2>${table(["Page","Average engaged time"],timeRows)}
   <h2 style="font-size:17px">Traffic sources</h2>${table(["Referrer","Page views"],sourceRows)}
   <h2 style="font-size:17px">Important link clicks</h2>${table(["Event","Clicks"],keyRows)}
   <h2 style="font-size:17px">Outbound links</h2>${table(["Link","Domain","Destination","Clicks"],clickRows)}
