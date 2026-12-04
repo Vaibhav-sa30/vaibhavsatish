@@ -41,7 +41,7 @@ No secrets belong in the source code.
 3. In GitHub → Actions → **Daily portfolio traffic email**, select **Run workflow** to send a test report immediately.
 4. If the workflow succeeds, the scheduled report will run daily at 09:00 India Standard Time and summarize the previous IST calendar day.
 
-The report includes unique visitors, page views, outbound clicks, top pages, referring domains, and clicks on CV, LinkedIn, Substack, and GitHub links. It does not identify individual visitors or include IP addresses.
+The report includes unique visitors, page views, average time on page (from pageleave events), outbound clicks, top pages, referring domains, and clicks on CV, LinkedIn, Substack, and GitHub links. It does not identify individual visitors or include IP addresses.
 
 ## Notes
 
