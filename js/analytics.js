@@ -50,7 +50,7 @@
     window.posthog.capture("outbound_link_clicked", properties);
 
     const haystack = (text + " " + safeUrl).toLowerCase();
-    if (/\\bcv\\b|resume/.test(haystack)) window.posthog.capture("cv_clicked", properties);
+    if (/\bcv\b|resume/.test(haystack)) window.posthog.capture("cv_clicked", properties);
     if (haystack.includes("linkedin.com")) window.posthog.capture("linkedin_clicked", properties);
     if (haystack.includes("substack.com")) window.posthog.capture("substack_clicked", properties);
     if (haystack.includes("github.com")) window.posthog.capture("github_clicked", properties);
