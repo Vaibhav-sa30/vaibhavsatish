@@ -5,7 +5,7 @@
  */
 (() => {
   const POSTHOG_PROJECT_TOKEN = "phc_pyy8ktrDp2Qpa8LbGZWgYCumvsYr6JoW8JWRMbauTqbZ";
-  if (!POSTHOG_PROJECT_TOKEN || POSTHOG_PROJECT_TOKEN === "YOUR_POSTHOG_PROJECT_TOKEN") {
+  if (!POSTHOG_PROJECT_TOKEN || POSTHOG_PROJECT_TOKEN === "phc_pyy8ktrDp2Qpa8LbGZWgYCumvsYr6JoW8JWRMbauTqbZ") {
     console.info("[analytics] Add your PostHog project token to js/analytics.js to enable analytics.");
     return;
   }
