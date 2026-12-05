@@ -53,60 +53,13 @@
             box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 16%);
         }
 
-        /* Sparse snow travels diagonally across the full viewport. */
-        .screen-snow {
+        /* Full-screen snowfall canvas sits above the background but never captures input. */
+        #screen-snow {
             position: fixed;
             inset: 0;
-            z-index: 20;
-            overflow: hidden;
+            z-index: 3;
+            display: block;
             pointer-events: none;
-            color: #7d8997;
-            text-shadow: 0 0 3px rgb(250 249 246 / 85%), 0 0 7px rgb(125 137 151 / 22%);
-        }
-
-        .screen-snowflake {
-            position: absolute;
-            top: -8vh;
-            left: var(--start-x);
-            font-family: Georgia, serif;
-            font-size: var(--flake-size);
-            font-weight: 400;
-            line-height: 1;
-            opacity: 0;
-            filter: drop-shadow(0 1px 1px rgb(55 68 82 / 16%));
-            animation: screen-snow-drift var(--fall-duration) linear var(--fall-delay) infinite;
-            will-change: transform, opacity;
-        }
-
-        /* Diagonal top-left-to-bottom-right fall, with a soft wind-like side-to-side arc. */
-        @keyframes screen-snow-drift {
-            0%   { opacity: 0;    transform: translate3d(0, 0, 0) rotate(0deg); }
-            8%   { opacity: 0.76; }
-            22%  { transform: translate3d(15vw, 23vh, 0) rotate(45deg); }
-            38%  { transform: translate3d(31vw, 43vh, 0) rotate(85deg); }
-            52%  { transform: translate3d(39vw, 60vh, 0) rotate(125deg); }
-            68%  { transform: translate3d(51vw, 78vh, 0) rotate(165deg); opacity: 0.7; }
-            84%  { transform: translate3d(64vw, 96vh, 0) rotate(205deg); }
-            100% { opacity: 0; transform: translate3d(76vw, 114vh, 0) rotate(245deg); }
-        }
-
-        .screen-snowflake.looping {
-            animation-name: screen-snow-loop;
-        }
-
-        /* A few flakes make one compact curl while still following the same diagonal drift. */
-        @keyframes screen-snow-loop {
-            0%   { opacity: 0;    transform: translate3d(0, 0, 0) rotate(0deg); }
-            8%   { opacity: 0.8; }
-            20%  { transform: translate3d(14vw, 20vh, 0) rotate(35deg); }
-            27%  { transform: translate3d(22vw, 24vh, 0) rotate(80deg); }
-            34%  { transform: translate3d(25vw, 30vh, 0) rotate(125deg); }
-            41%  { transform: translate3d(20vw, 35vh, 0) rotate(170deg); }
-            48%  { transform: translate3d(17vw, 31vh, 0) rotate(215deg); }
-            55%  { transform: translate3d(21vw, 27vh, 0) rotate(255deg); }
-            68%  { transform: translate3d(45vw, 75vh, 0) rotate(300deg); opacity: 0.72; }
-            84%  { transform: translate3d(64vw, 96vh, 0) rotate(340deg); }
-            100% { opacity: 0; transform: translate3d(76vw, 114vh, 0) rotate(390deg); }
         }
 
         .christmas-hat-pom {
@@ -151,20 +104,7 @@
 </head>
 
 <body class="home-page">
-    <div class="screen-snow" aria-hidden="true">
-        <span class="screen-snowflake" style="--start-x:-8vw;--flake-size:19px;--fall-duration:8s;--fall-delay:-5s">❄</span>
-        <span class="screen-snowflake looping" style="--start-x:2vw;--flake-size:14px;--fall-duration:10s;--fall-delay:-3s">✦</span>
-        <span class="screen-snowflake" style="--start-x:12vw;--flake-size:17px;--fall-duration:8.5s;--fall-delay:-7s">❄</span>
-        <span class="screen-snowflake" style="--start-x:21vw;--flake-size:12px;--fall-duration:9s;--fall-delay:-4s">❄</span>
-        <span class="screen-snowflake looping" style="--start-x:30vw;--flake-size:18px;--fall-duration:10s;--fall-delay:-8s">✦</span>
-        <span class="screen-snowflake" style="--start-x:39vw;--flake-size:15px;--fall-duration:8.5s;--fall-delay:-1s">❄</span>
-        <span class="screen-snowflake" style="--start-x:48vw;--flake-size:20px;--fall-duration:8s;--fall-delay:-6s">❄</span>
-        <span class="screen-snowflake looping" style="--start-x:57vw;--flake-size:13px;--fall-duration:10.5s;--fall-delay:-5s">✦</span>
-        <span class="screen-snowflake" style="--start-x:66vw;--flake-size:17px;--fall-duration:8.5s;--fall-delay:-8s">❄</span>
-        <span class="screen-snowflake" style="--start-x:75vw;--flake-size:14px;--fall-duration:9s;--fall-delay:-2s">❄</span>
-        <span class="screen-snowflake looping" style="--start-x:84vw;--flake-size:18px;--fall-duration:10s;--fall-delay:-7s">✦</span>
-        <span class="screen-snowflake" style="--start-x:93vw;--flake-size:12px;--fall-duration:8.5s;--fall-delay:-4s">❄</span>
-    </div>
+    <canvas id="screen-snow" aria-hidden="true"></canvas>
     <!-- Random planet background viewport -->
     <div class="planet-viewport" id="planet-viewport" aria-hidden="true">
         <canvas id="planet-canvas" class="planet-canvas"></canvas>
@@ -210,6 +150,7 @@
         }
     </script>
     <script src="js/planet-background.js" defer></script>
+    <script src="js/snowfall.js" defer></script>
     <script src="/js/analytics.js" defer></script>
 </body>
 
