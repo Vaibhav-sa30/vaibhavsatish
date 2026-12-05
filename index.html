@@ -53,36 +53,33 @@
             box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 16%);
         }
 
-        .snowflake {
-            position: absolute;
-            z-index: 2;
-            color: #e8f7ff;
-            font-family: Georgia, serif;
-            line-height: 1;
+        /* Sparse snow travels diagonally across the full viewport. */
+        .screen-snow {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            overflow: hidden;
             pointer-events: none;
-            text-shadow: 0 0 0.12em rgb(210 240 255 / 65%);
-            animation: snow-drift 4.8s ease-in-out infinite;
+            color: #e8f7ff;
+            text-shadow: 0 0 8px rgb(210 240 255 / 75%);
         }
 
-        .snowflake-one {
-            top: -0.72em;
-            left: -0.78em;
-            font-size: 0.22em;
-            animation-delay: -1.2s;
+        .screen-snowflake {
+            position: absolute;
+            top: -8vh;
+            left: var(--start-x);
+            font-family: Georgia, serif;
+            font-size: var(--flake-size);
+            opacity: 0;
+            animation: screen-snow-drift var(--fall-duration) linear var(--fall-delay) infinite;
+            will-change: transform, opacity;
         }
 
-        .snowflake-two {
-            top: -0.38em;
-            right: -0.56em;
-            font-size: 0.17em;
-            animation-delay: -3.1s;
-        }
-
-        .snowflake-three {
-            top: 0.12em;
-            left: -0.48em;
-            font-size: 0.14em;
-            animation-delay: -2.2s;
+        @keyframes screen-snow-drift {
+            0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+            8% { opacity: 0.78; }
+            88% { opacity: 0.65; }
+            100% { opacity: 0; transform: translate3d(105vw, 112vh, 0) rotate(300deg); }
         }
 
         .christmas-hat-pom {
@@ -118,7 +115,7 @@
         @media (prefers-reduced-motion: reduce) {
             .christmas-hat,
             .christmas-hat-pom,
-            .snowflake {
+            .screen-snowflake {
                 animation: none;
             }
         }
@@ -127,6 +124,15 @@
 </head>
 
 <body class="home-page">
+    <div class="screen-snow" aria-hidden="true">
+        <span class="screen-snowflake" style="--start-x:-8vw;--flake-size:13px;--fall-duration:13s;--fall-delay:-8s">❄</span>
+        <span class="screen-snowflake" style="--start-x:8vw;--flake-size:10px;--fall-duration:16s;--fall-delay:-3s">✦</span>
+        <span class="screen-snowflake" style="--start-x:22vw;--flake-size:15px;--fall-duration:14s;--fall-delay:-11s">❄</span>
+        <span class="screen-snowflake" style="--start-x:36vw;--flake-size:9px;--fall-duration:18s;--fall-delay:-6s">❄</span>
+        <span class="screen-snowflake" style="--start-x:49vw;--flake-size:12px;--fall-duration:15s;--fall-delay:-13s">✦</span>
+        <span class="screen-snowflake" style="--start-x:63vw;--flake-size:14px;--fall-duration:17s;--fall-delay:-1s">❄</span>
+        <span class="screen-snowflake" style="--start-x:76vw;--flake-size:10px;--fall-duration:13s;--fall-delay:-9s">❄</span>
+    </div>
     <!-- Random planet background viewport -->
     <div class="planet-viewport" id="planet-viewport" aria-hidden="true">
         <canvas id="planet-canvas" class="planet-canvas"></canvas>
@@ -134,7 +140,7 @@
 
     <main class="home-container">
         <span class="kicker">AGI Safety Researcher</span>
-        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h<span class="christmas-hat" aria-hidden="true"><span class="christmas-hat-pom"></span></span><span class="snowflake snowflake-one" aria-hidden="true">❄</span><span class="snowflake snowflake-two" aria-hidden="true">❄</span><span class="snowflake snowflake-three" aria-hidden="true">✦</span></span></h1>
+        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h<span class="christmas-hat" aria-hidden="true"><span class="christmas-hat-pom"></span></span></span></h1>
         <p class="home-bio">Machine Unlearning | Mechanistic Interpretability | Scalable Oversight | Neurosymbolic AI</p>
 
         <nav class="home-tabs primary-nav" aria-label="Main navigation">
