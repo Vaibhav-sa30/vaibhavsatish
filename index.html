@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/personal-pages.css">
     <link rel="stylesheet" href="css/timeline.css">
     <style>
-        /* Small Santa hat perched on the final letter of the homepage surname. */
+        /* Santa hat rests against the final letter and gently sways. */
         .surname-h {
             position: relative;
             display: inline-block;
@@ -20,48 +20,69 @@
         .christmas-hat {
             position: absolute;
             z-index: 1;
-            width: 0.72em;
-            height: 0.62em;
-            left: -0.02em;
-            top: -0.43em;
-            transform: rotate(22deg);
+            width: 0.76em;
+            height: 0.56em;
+            left: -0.08em;
+            top: -0.20em;
+            transform: rotate(18deg);
             transform-origin: 50% 100%;
             pointer-events: none;
+            animation: hat-sway 3.6s ease-in-out infinite;
         }
 
         .christmas-hat::before {
             content: "";
             position: absolute;
-            inset: 0.02em 0.07em 0.11em 0.08em;
-            background: linear-gradient(115deg, #ef4444 0%, #c81e1e 72%);
-            clip-path: polygon(0 100%, 100% 100%, 72% 0, 55% 17%);
+            inset: 0.015em 0.09em 0.12em 0.08em;
+            background: linear-gradient(115deg, #f04444 0%, #d52222 68%, #a91520 100%);
+            clip-path: polygon(0 100%, 100% 100%, 75% 0, 58% 15%, 43% 29%);
             border-radius: 0.12em 0.16em 0 0;
+            filter: drop-shadow(0 0.025em 0.025em rgb(0 0 0 / 12%));
         }
 
         .christmas-hat::after {
             content: "";
             position: absolute;
             left: 0;
-            bottom: 0.04em;
-            width: 0.72em;
+            bottom: 0.025em;
+            width: 0.76em;
             height: 0.16em;
-            background: #fff;
+            background: linear-gradient(#fff, #e9e9e9);
+            border: 0.012em solid rgb(210 210 210 / 70%);
             border-radius: 999px;
-            box-shadow: 0 0.015em 0.035em rgb(0 0 0 / 18%);
+            box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 16%);
         }
 
         .christmas-hat-pom {
             position: absolute;
             z-index: 1;
             top: -0.035em;
-            right: 0.105em;
-            width: 0.17em;
-            height: 0.17em;
-            background: #fff;
+            right: 0.12em;
+            width: 0.18em;
+            height: 0.18em;
+            background: radial-gradient(circle at 35% 30%, #fff, #e8e8e8 78%);
             border-radius: 50%;
-            box-shadow: 0 0.015em 0.035em rgb(0 0 0 / 18%);
+            box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 18%);
+            animation: pom-bob 1.8s ease-in-out infinite;
         }
-    </style>
+
+        @keyframes hat-sway {
+            0%, 100% { transform: rotate(17deg) translateY(0); }
+            50% { transform: rotate(21deg) translateY(-0.025em); }
+        }
+
+        @keyframes pom-bob {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(0.015em, -0.035em); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .christmas-hat,
+            .christmas-hat-pom {
+                animation: none;
+            }
+        }
+    </style>yle>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 </head>
 
