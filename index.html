@@ -60,8 +60,8 @@
             z-index: 20;
             overflow: hidden;
             pointer-events: none;
-            color: #f5fcff;
-            text-shadow: 0 0 4px rgb(255 255 255 / 95%), 0 0 11px rgb(190 230 255 / 80%);
+            color: #7d8997;
+            text-shadow: 0 0 3px rgb(250 249 246 / 85%), 0 0 7px rgb(125 137 151 / 22%);
         }
 
         .screen-snowflake {
@@ -73,7 +73,7 @@
             font-weight: 400;
             line-height: 1;
             opacity: 0;
-            filter: drop-shadow(0 0 3px rgb(220 244 255 / 75%));
+            filter: drop-shadow(0 1px 1px rgb(55 68 82 / 16%));
             animation: screen-snow-drift var(--fall-duration) ease-in-out var(--fall-delay) infinite;
             will-change: transform, opacity;
         }
@@ -81,10 +81,10 @@
         /* Most flakes sway in the breeze; selected flakes curl into little loops. */
         @keyframes screen-snow-drift {
             0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
-            8% { opacity: 0.92; }
+            8% { opacity: 0.76; }
             24% { transform: translate3d(12vw, 22vh, 0) rotate(75deg); }
             48% { transform: translate3d(28vw, 48vh, 0) rotate(165deg); }
-            72% { transform: translate3d(52vw, 76vh, 0) rotate(245deg); opacity: 0.85; }
+            72% { transform: translate3d(52vw, 76vh, 0) rotate(245deg); opacity: 0.68; }
             100% { opacity: 0; transform: translate3d(78vw, 112vh, 0) rotate(330deg); }
         }
 
@@ -94,13 +94,13 @@
 
         @keyframes screen-snow-loop {
             0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
-            8% { opacity: 0.95; }
+            8% { opacity: 0.8; }
             20% { transform: translate3d(18vw, 17vh, 0) rotate(70deg); }
             30% { transform: translate3d(23vw, 26vh, 0) rotate(125deg); }
             40% { transform: translate3d(17vw, 34vh, 0) rotate(180deg); }
             50% { transform: translate3d(10vw, 42vh, 0) rotate(235deg); }
             62% { transform: translate3d(28vw, 59vh, 0) rotate(300deg); }
-            80% { transform: translate3d(52vw, 83vh, 0) rotate(390deg); opacity: 0.85; }
+            80% { transform: translate3d(52vw, 83vh, 0) rotate(390deg); opacity: 0.7; }
             100% { opacity: 0; transform: translate3d(72vw, 112vh, 0) rotate(480deg); }
         }
 
