@@ -24,9 +24,11 @@
     const duration = random(8.2, 11.2);
     const looping = Math.random() < 0.22;
     return {
-      progress: initial ? Math.random() : 0,
+      progress: 0,
       duration,
-      startX: random(-0.12, 0.12),
+      // Seed the first frame across the viewport; replenished flakes enter from the upper-left.
+      startX: initial ? random(-0.05, 0.9) : random(-0.12, 0.18),
+      startY: initial ? random(-0.05, 0.9) : -0.08,
       size: random(2.2, 4.8),
       alpha: random(0.48, 0.68),
       phase: random(0, Math.PI * 2),
@@ -85,9 +87,9 @@
 
       const p = flake.progress;
       // The dominant path is always diagonal: top-left toward bottom-right.
-      const x = flake.startX * width + p * width * 0.88
+      const x = flake.startX * width + p * width * 0.72
         + Math.sin(p * Math.PI * 2.1 + flake.phase) * flake.windAmplitude;
-      const y = -height * 0.08 + p * height * 1.22;
+      const y = flake.startY * height + p * height * 1.22;
 
       // A true circular eddy, superimposed on the diagonal path.
       // Its position and tangent meet the base path smoothly at both ends.
