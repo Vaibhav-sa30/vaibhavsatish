@@ -11,39 +11,55 @@
     <link rel="stylesheet" href="css/personal-pages.css">
     <link rel="stylesheet" href="css/timeline.css">
     <style>
-        /* Seasonal decoration on the final letter of the homepage surname. */
+        /* Small Santa hat perched on the final letter of the homepage surname. */
         .surname-h {
             position: relative;
             display: inline-block;
         }
 
-        .surname-h::before {
-            content: "";
+        .christmas-hat {
             position: absolute;
-            width: 0;
-            height: 0;
-            left: 0.02em;
-            bottom: 0.72em;
-            border-left: 0.24em solid transparent;
-            border-right: 0.24em solid transparent;
-            border-bottom: 0.68em solid #c62828;
-            transform: rotate(19deg);
-            transform-origin: bottom center;
+            z-index: 1;
+            width: 0.72em;
+            height: 0.62em;
+            left: -0.02em;
+            top: -0.43em;
+            transform: rotate(22deg);
+            transform-origin: 50% 100%;
             pointer-events: none;
         }
 
-        .surname-h::after {
+        .christmas-hat::before {
             content: "";
             position: absolute;
-            width: 0.53em;
-            height: 0.13em;
-            left: -0.01em;
-            bottom: 0.7em;
-            border-radius: 999px;
+            inset: 0.02em 0.07em 0.11em 0.08em;
+            background: linear-gradient(115deg, #ef4444 0%, #c81e1e 72%);
+            clip-path: polygon(0 100%, 100% 100%, 72% 0, 55% 17%);
+            border-radius: 0.12em 0.16em 0 0;
+        }
+
+        .christmas-hat::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0.04em;
+            width: 0.72em;
+            height: 0.16em;
             background: #fff;
-            box-shadow: 0.34em -0.57em 0 -0.005em #fff;
-            transform: rotate(19deg);
-            pointer-events: none;
+            border-radius: 999px;
+            box-shadow: 0 0.015em 0.035em rgb(0 0 0 / 18%);
+        }
+
+        .christmas-hat-pom {
+            position: absolute;
+            z-index: 1;
+            top: -0.035em;
+            right: 0.105em;
+            width: 0.17em;
+            height: 0.17em;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0.015em 0.035em rgb(0 0 0 / 18%);
         }
     </style>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
@@ -57,7 +73,7 @@
 
     <main class="home-container">
         <span class="kicker">AGI Safety Researcher</span>
-        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h</span></h1>
+        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h<span class="christmas-hat" aria-hidden="true"><span class="christmas-hat-pom"></span></span></span></h1>
         <p class="home-bio">Machine Unlearning | Mechanistic Interpretability | Scalable Oversight | Neurosymbolic AI</p>
 
         <nav class="home-tabs primary-nav" aria-label="Main navigation">
