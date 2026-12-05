@@ -10,6 +10,42 @@
     <link rel="stylesheet" href="css/research.css">
     <link rel="stylesheet" href="css/personal-pages.css">
     <link rel="stylesheet" href="css/timeline.css">
+    <style>
+        /* Seasonal decoration on the final letter of the homepage surname. */
+        .surname-h {
+            position: relative;
+            display: inline-block;
+        }
+
+        .surname-h::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            left: 0.02em;
+            bottom: 0.72em;
+            border-left: 0.24em solid transparent;
+            border-right: 0.24em solid transparent;
+            border-bottom: 0.68em solid #c62828;
+            transform: rotate(19deg);
+            transform-origin: bottom center;
+            pointer-events: none;
+        }
+
+        .surname-h::after {
+            content: "";
+            position: absolute;
+            width: 0.53em;
+            height: 0.13em;
+            left: -0.01em;
+            bottom: 0.7em;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0.34em -0.57em 0 -0.005em #fff;
+            transform: rotate(19deg);
+            pointer-events: none;
+        }
+    </style>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 </head>
 
@@ -21,7 +57,7 @@
 
     <main class="home-container">
         <span class="kicker">AGI Safety Researcher</span>
-        <h1 class="home-title">Vaibhav Satish</h1>
+        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h</span></h1>
         <p class="home-bio">Machine Unlearning | Mechanistic Interpretability | Scalable Oversight | Neurosymbolic AI</p>
 
         <nav class="home-tabs primary-nav" aria-label="Main navigation">
