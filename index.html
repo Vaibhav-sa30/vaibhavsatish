@@ -53,15 +53,6 @@
             box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 16%);
         }
 
-        /* Full-screen snowfall canvas sits above the background but never captures input. */
-        #screen-snow {
-            position: fixed;
-            inset: 0;
-            z-index: 3;
-            display: block;
-            pointer-events: none;
-        }
-
         .christmas-hat-pom {
             position: absolute;
             z-index: 1;
@@ -104,7 +95,6 @@
 </head>
 
 <body class="home-page">
-    <canvas id="screen-snow" aria-hidden="true"></canvas>
     <!-- Random planet background viewport -->
     <div class="planet-viewport" id="planet-viewport" aria-hidden="true">
         <canvas id="planet-canvas" class="planet-canvas"></canvas>
@@ -150,7 +140,6 @@
         }
     </script>
     <script src="js/planet-background.js" defer></script>
-    <script src="js/snowfall.js" defer></script>
     <script src="/js/analytics.js" defer></script>
 </body>
 
