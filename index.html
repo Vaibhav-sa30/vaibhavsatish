@@ -24,7 +24,7 @@
             height: 0.64em;
             left: -0.10em;
             top: -0.12em;
-            transform: rotate(18deg);
+            transform: rotate(23deg);
             transform-origin: 50% 100%;
             pointer-events: none;
             animation: hat-sway 3.6s ease-in-out infinite;
@@ -53,6 +53,38 @@
             box-shadow: 0 0.025em 0.04em rgb(0 0 0 / 16%);
         }
 
+        .snowflake {
+            position: absolute;
+            z-index: 2;
+            color: #e8f7ff;
+            font-family: Georgia, serif;
+            line-height: 1;
+            pointer-events: none;
+            text-shadow: 0 0 0.12em rgb(210 240 255 / 65%);
+            animation: snow-drift 4.8s ease-in-out infinite;
+        }
+
+        .snowflake-one {
+            top: -0.72em;
+            left: -0.78em;
+            font-size: 0.22em;
+            animation-delay: -1.2s;
+        }
+
+        .snowflake-two {
+            top: -0.38em;
+            right: -0.56em;
+            font-size: 0.17em;
+            animation-delay: -3.1s;
+        }
+
+        .snowflake-three {
+            top: 0.12em;
+            left: -0.48em;
+            font-size: 0.14em;
+            animation-delay: -2.2s;
+        }
+
         .christmas-hat-pom {
             position: absolute;
             z-index: 1;
@@ -76,9 +108,17 @@
             50% { transform: translate(0.015em, -0.035em); }
         }
 
+        @keyframes snow-drift {
+            0% { opacity: 0; transform: translate(-0.12em, -0.12em) rotate(0deg); }
+            18% { opacity: 0.9; }
+            82% { opacity: 0.75; }
+            100% { opacity: 0; transform: translate(0.72em, 0.82em) rotate(95deg); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .christmas-hat,
-            .christmas-hat-pom {
+            .christmas-hat-pom,
+            .snowflake {
                 animation: none;
             }
         }
@@ -94,7 +134,7 @@
 
     <main class="home-container">
         <span class="kicker">AGI Safety Researcher</span>
-        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h<span class="christmas-hat" aria-hidden="true"><span class="christmas-hat-pom"></span></span></span></h1>
+        <h1 class="home-title">Vaibhav Satis<span class="surname-h">h<span class="christmas-hat" aria-hidden="true"><span class="christmas-hat-pom"></span></span><span class="snowflake snowflake-one" aria-hidden="true">❄</span><span class="snowflake snowflake-two" aria-hidden="true">❄</span><span class="snowflake snowflake-three" aria-hidden="true">✦</span></span></h1>
         <p class="home-bio">Machine Unlearning | Mechanistic Interpretability | Scalable Oversight | Neurosymbolic AI</p>
 
         <nav class="home-tabs primary-nav" aria-label="Main navigation">
