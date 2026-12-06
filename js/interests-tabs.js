@@ -5,7 +5,13 @@
 
   const initialLinks = Array.from(tabs.querySelectorAll("a[href]"));
   const hasOngoingTab = initialLinks.some((link) => link.textContent.trim().toLowerCase() === "ongoing");
-  if (!hasOngoingTab) {
+  const activePrimaryLink = document.querySelector(".primary-nav a[aria-current='page']");
+  const isResearchSection = activePrimaryLink?.textContent.trim().toLowerCase() === "research";
+
+  // The Ongoing tab belongs only to the Research section. Research subpages
+  // that omit it in their markup still receive it here; Writings and Interests
+  // keep only their own category navigation.
+  if (isResearchSection && !hasOngoingTab) {
     const papersLink = initialLinks.find((link) => link.textContent.trim().toLowerCase() === "papers");
     if (papersLink) papersLink.href = "papers.html";
     const ongoingLink = document.createElement("a");
