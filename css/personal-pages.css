@@ -473,8 +473,17 @@
   font-size: 1.35rem;
 }
 
+.working-paper-note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
 .working-paper-note {
-  margin: 0 0 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   color: var(--ink-faint);
   font-family: var(--font-sans);
   font-size: 0.84rem;
@@ -488,15 +497,25 @@
 }
 
 .working-paper-added {
-  display: block;
-  margin-top: -0.55rem;
-  margin-bottom: 1rem;
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
   color: var(--ink-faint);
   font-family: var(--font-sans);
   font-size: 0.66rem;
   font-style: normal;
-  letter-spacing: 0.035em;
-  opacity: 0.75;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+@media (max-width: 620px) {
+  .working-paper-note-row {
+    gap: 0.5rem;
+  }
+
+  .working-paper-added {
+    font-size: 0.6rem;
+  }
 }
 
 .paper-empty-state {
