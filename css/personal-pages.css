@@ -497,7 +497,7 @@
 }
 
 .working-paper-added {
-  flex: 0 0 auto;
+  flex: 0 0 6.2rem;
   margin-top: 0.12rem;
   color: var(--ink-faint);
   font-family: var(--font-sans);
@@ -514,6 +514,7 @@
   }
 
   .working-paper-added {
+    flex-basis: 5.7rem;
     font-size: 0.6rem;
   }
 }
