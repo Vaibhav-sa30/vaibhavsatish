@@ -487,6 +487,18 @@
   text-underline-offset: 2px;
 }
 
+.working-paper-added {
+  display: block;
+  margin-top: -0.55rem;
+  margin-bottom: 1rem;
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-style: normal;
+  letter-spacing: 0.035em;
+  opacity: 0.75;
+}
+
 .paper-empty-state {
   display: flex;
   align-items: center;
