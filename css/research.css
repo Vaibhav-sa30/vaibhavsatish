@@ -1419,3 +1419,122 @@ h1, h2, h3 {
     top: calc(100% + 0.35rem);
   }
 }
+
+
+/* Research sprint archive — compact, expandable timeline */
+.sprint-timeline {
+  position: relative;
+  margin-top: 0.25rem;
+  padding-left: 1.1rem;
+}
+.sprint-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.2rem;
+  width: 1px;
+  background: var(--border);
+}
+.sprint-timeline-entry {
+  position: relative;
+  padding: 0.55rem 0 0.65rem 0.35rem;
+}
+.sprint-timeline-entry::before {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  left: -1.05rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.sprint-timeline-entry[open]::before {
+  background: var(--accent);
+}
+.sprint-timeline-entry > summary {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.sprint-timeline-entry > summary::-webkit-details-marker {
+  display: none;
+}
+.sprint-timeline-entry time {
+  color: var(--ink-faint);
+  font: 500 0.68rem/1.5 var(--font-sans);
+  white-space: nowrap;
+}
+.sprint-timeline-title {
+  color: var(--ink);
+  font: 400 0.95rem/1.4 var(--font-serif);
+  transition: color 150ms ease;
+}
+.sprint-timeline-entry > summary:hover .sprint-timeline-title,
+.sprint-timeline-entry > summary:focus-visible .sprint-timeline-title {
+  color: var(--accent);
+}
+.sprint-timeline-entry > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.sprint-timeline-toggle {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.sprint-timeline-toggle::before,
+.sprint-timeline-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--ink-faint);
+  transform: translate(-50%, -50%);
+}
+.sprint-timeline-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 150ms ease;
+}
+.sprint-timeline-entry[open] .sprint-timeline-toggle::after {
+  transform: translate(-50%, -50%);
+}
+.sprint-timeline-detail {
+  grid-column: 2;
+  max-width: 42rem;
+  padding: 0.55rem 1.6rem 0.15rem 0;
+  animation: sprintReveal 180ms ease-out;
+}
+.sprint-timeline-detail p {
+  color: var(--ink-muted);
+  font: 400 0.82rem/1.6 var(--font-serif);
+}
+@keyframes sprintReveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .sprint-timeline-entry > summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+  .sprint-timeline-entry time {
+    grid-column: 1;
+  }
+  .sprint-timeline-title {
+    grid-column: 1;
+  }
+  .sprint-timeline-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .sprint-timeline-detail {
+    padding-right: 0.5rem;
+  }
+}
