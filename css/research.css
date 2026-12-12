@@ -1351,12 +1351,12 @@ h1, h2, h3 {
 }
 .ongoing-compact-kicker {
   color: var(--ink-faint);
-  font: 600 0.65rem/1.4 var(--font-sans);
+  font: 600 0.60rem/1.4 var(--font-sans);
   letter-spacing: 0.09em;
 }
 .ongoing-compact-title {
   color: var(--ink);
-  font: 300 1.0rem/1.35 var(--font-serif);
+  font: 400 0.8rem/1.35 var(--font-serif);
 }
 .ongoing-compact-arrow {
   color: var(--ink-faint);
