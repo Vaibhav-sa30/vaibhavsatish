@@ -1332,3 +1332,94 @@ h1, h2, h3 {
     line-height: 1.6;
   }
 }
+
+
+/* Ongoing research — compact entries with hover/focus descriptions */
+.ongoing-compact-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.ongoing-compact-card:first-child {
+  border-top: 1px solid var(--border);
+}
+.ongoing-compact-kicker {
+  color: var(--ink-faint);
+  font: 600 0.65rem/1.4 var(--font-sans);
+  letter-spacing: 0.09em;
+}
+.ongoing-compact-title {
+  color: var(--ink);
+  font: 400 1.08rem/1.35 var(--font-serif);
+}
+.ongoing-compact-arrow {
+  color: var(--ink-faint);
+  font: 0.95rem/1 var(--font-sans);
+  transition: color 150ms ease, transform 150ms ease;
+}
+.ongoing-compact-card:hover .ongoing-compact-title,
+.ongoing-compact-card:focus-visible .ongoing-compact-title {
+  color: var(--accent);
+}
+.ongoing-compact-card:hover .ongoing-compact-arrow,
+.ongoing-compact-card:focus-visible .ongoing-compact-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+.ongoing-compact-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.ongoing-compact-card::after {
+  position: absolute;
+  z-index: 5;
+  left: max(0px, 28%);
+  bottom: calc(100% + 0.45rem);
+  width: min(28rem, calc(100vw - 3rem));
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--page);
+  content: attr(data-tooltip);
+  font: 0.78rem/1.5 var(--font-sans);
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+}
+.ongoing-compact-card:hover::after,
+.ongoing-compact-card:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (max-width: 600px) {
+  .ongoing-compact-card {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.75rem;
+  }
+  .ongoing-compact-kicker {
+    grid-column: 1;
+  }
+  .ongoing-compact-title {
+    grid-column: 1;
+  }
+  .ongoing-compact-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .ongoing-compact-card::after {
+    left: 0;
+    bottom: auto;
+    top: calc(100% + 0.35rem);
+  }
+}
