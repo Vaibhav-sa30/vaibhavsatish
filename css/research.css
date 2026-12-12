@@ -1538,3 +1538,10 @@ h1, h2, h3 {
     padding-right: 0.5rem;
   }
 }
+
+
+/* Temporarily hide these research sections without removing their pages or code. */
+.interest-subnav a[href="research-playground.html"],
+.interest-subnav a[href="prompt-library.html"] {
+  display: none !important;
+}
