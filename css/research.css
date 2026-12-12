@@ -1583,3 +1583,66 @@ h1, h2, h3 {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
+
+
+/* Individual expandable hacktalk notes */
+.sprint-timeline-detail .hacktalk-talks {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+.sprint-timeline-detail .hacktalk-item {
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0;
+}
+.sprint-timeline-detail .hacktalk-item:last-child {
+  border-bottom: 0;
+}
+.sprint-timeline-detail .hacktalk-item > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font: 500 0.78rem/1.5 var(--font-sans);
+}
+.sprint-timeline-detail .hacktalk-item > summary::-webkit-details-marker {
+  display: none;
+}
+.sprint-timeline-detail .hacktalk-item > summary::after {
+  content: "+";
+  color: var(--ink-faint);
+  font: 400 1rem/1 var(--font-sans);
+}
+.sprint-timeline-detail .hacktalk-item[open] > summary::after {
+  content: "−";
+  color: var(--accent);
+}
+.sprint-timeline-detail .hacktalk-item > summary:hover,
+.sprint-timeline-detail .hacktalk-item > summary:focus-visible {
+  color: var(--accent);
+}
+.sprint-timeline-detail .hacktalk-item > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sprint-timeline-detail .hacktalk-item-detail {
+  padding: 0.45rem 0 0.2rem;
+}
+.sprint-timeline-detail .hacktalk-item-detail ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.sprint-timeline-detail .hacktalk-item-detail li {
+  padding-left: 0.2rem;
+  color: var(--ink-muted);
+  font: 400 0.8rem/1.6 var(--font-serif);
+}
+.sprint-timeline-detail .hacktalk-item-detail li::marker {
+  color: var(--accent);
+  font: 500 0.72rem/1 var(--font-sans);
+}
