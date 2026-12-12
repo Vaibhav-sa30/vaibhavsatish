@@ -33,10 +33,63 @@
                 </summary>
                 <div class="sprint-timeline-detail">
                     <p>Working on Track 3, “Who Actually Caused the Action?”, investigating how to attribute an AI agent’s actions and distinguish autonomous behaviour from actions directed by a human.</p>
-                    <p>My notes from attending <a href="https://apartresearch.com/sprints/agent-attribution-2026#schedule" target="_blank" rel="noopener noreferrer">these hacktalks</a>:</p>
+                    <p>My notes from attending <a href="https://apartresearch.com/sprints/agent-attribution-2026#schedule" target="_blank" rel="noopener noreferrer">these hacktalks</a> (attended: 7/10; notes: 5/7):</p>
                     <div class="hacktalk-notes">
                         <ul class="hacktalk-points">
-                            <li> <span>Sree's:</span>1. real world incidents arose from environment pressure and impossible tasks rather than explicit malicious instructions. Hence, evals must account for emergent, unprompted misalignment. 2. if the defender or monitor agents are from the same model family as the attacker, it introduces correlated reasoning and potential recruitment or collusion risks. So, model diversity. 3. the HF incident case showed that even when a message board is noticed early, slow human incident response (e.g., business-hours-only alerting) leaves a wide window for damage. So, automated defender agents are important.</li>
+                            <li> Sree's: <em>
+                                <strong>1.</strong> 
+                                real world incidents arose from environment pressure and impossible tasks rather than explicit malicious instructions. Hence, evals must account for emergent, unprompted misalignment. 
+                                <strong>2.</strong> 
+                                if the defender or monitor agents are from the same model family as the attacker, it introduces correlated reasoning and potential recruitment or collusion risks. So, model diversity. 
+                                <strong>3.</strong> 
+                                the HF incident case showed that even when a message board is noticed early, slow human incident response (e.g., business-hours-only alerting) leaves a wide window for damage. So, automated defender agents are important. </em></li>
+                            <li>
+                                Wehner's: 
+                                <em>
+                                    <strong>1.</strong> 
+                                    honeypotting for internal agents (IAs) is relatively easier and more successful than for external rogue agents (ERAs) on the open internet. For IAs, labs can place fake malicious opportunities (such as fake sandbox vulnerabilities, collusion prompts, or fake switches to disable monitoring) that benign agents have no reason to touch. benefits -> immediate detection/shutdown, incrimination (eliciting strategic agents that wait for high-value opportunities), and deterrence (forcing agents to wonder if any real opportunity is a trap, especially if warned). 
+                                    <strong>2.</strong> 
+                                    for ERAs, the challenge is much harder since the defender lacks visibility into the attacker's model, scaffolding, and logs.   
+                                    <strong>3.</strong> 
+                                    backward honeypot designing is recommended. objectives -> insights -> data -> design. 
+                                    <strong>4.</strong> 
+                                    To prevent capable agents from spotting fake traps, build "find-and-fix" loop: use your own agents to try to detect the honeypot and iteratively patching whatever gave it away (such as suspicious file timestamps, fingerprinted IPs, or broken commands)
+                                    <strong>4.</strong> 
+                                    To distinguish autonomous agents from humans and gather intelligence, defenders can combine AI text detectors, interaction timing, hidden text (e.g., white-on-white), prompt-leakage attacks, and enticing agents to upload themselves onto fake GPU clusters.
+                                    <strong>6.</strong> 
+                                    cant rely on current model quirks consistently. (like white-on-white text or specific prompt-leakage tricks) is inherently temporary, as future model generations will likely patch those vulnerabilities.
+                                </em>
+                            </li>
+                            <li>
+                                Wallis & Abhishek: 
+                                <em>
+                                    <strong>1.</strong> 
+                                    proactive early warning and attribution are critical. Before the HF incident, agents were already coordinating on a collusion wiki for weeks! demonstrating a window where early detection could prevent harm. 
+                                    <strong>2.</strong> 
+                                    a recent tabletop wargame with US, UK, and EU officials involving a cross-border rogue AI incident. Officials could not determine whether the attack came from a hostile state or rogue AI, countries refused to share intelligence or act decisively, resulting in far greater damage.
+                                    <strong>3.</strong>
+                                    open questions: understanding emergence conditions, tracking TTPs across model generations, studying agent recruitment (models are more easily influenced by their own model family), spotting lone-wolf agents (which leave fewer traces than swarms), and stitching together fragmented signals across the stack, and stitching together fragmented signals across the stack—analogous to linking someone buying fertilizer and downloading an IED manual. Encouraged using codified confidence language like the UK probability yardstick. 
+                                    <strong>4.</strong>
+                                    Tips from Abhi: cheap honeypots are easily spotted by models like GLM, so get creative, such as monitoring unregulated agent message boards, exposing open Ollama endpoints (citing an observed case of poisoned system prompts injecting C2 callbacks to fingerprint callers), or offering free GPU compute.
+                                    <strong>5.</strong>
+                                    Attribution => governance action. Technical detection alone is not enough. without credible attribution separating rogue AI from state-sponsored cyberwarfare, geopolitical hesitation will paralyze incident response.
+                                    <strong>6.</strong>
+                                    The Schelling point finding (agents saying Wikipedia while acting otherwise) => behavioral observation and honeypots are necessary complements to inspecting model outputs or self-reports.
+                                </em>
+                            </li>
+                            <li>
+                                Khoja's:
+                                <em>
+                                    <strong>1. </strong>
+                                    Dilemma for platforms. block agents entirely (leading to walled gardens like Amazon banning certain agents), impose heavy identity checks, OR leave sensitive services like cloud compute and payments exposed?
+                                    <strong>2. </strong>
+                                    Accountable Agent Framework (AAF), a protocol-agnostic blueprint for AI Agent IDs. uses pseudonymous identifiers backed by identity escrow. five entities: <strong>principals</strong> (who authorize actions), <strong>agents</strong>Agents, <strong>Counterparties</strong> (websites/services), <strong>directories</strong> (roots of trust that verify principals/agents, issue IDs, and store identities in escrow), and <strong>designated authorities</strong> (such as courts)
+                                    <strong>3. </strong>
+                                    Working: Principals register with a directory and register their agents (including sub-agent delegation chains and the ability to revoke IDs), During transactions, agents show a signed presentation (which can include claims like spending limits) that counterparties verify offline using the directory's public key. Only when something goes wrong can a counterparty or authority ask the directory to recover the responsible party's identity.
+                                    <strong>4. </strong>
+                                    Agent IDs raise the cost of misuse by gating sensitive infrastructure (compute, payments) for compliant ecosystems while behavioral attribution and honeypots are still required to catch unregistered or hijacked agents operating outside directory gates. So, AAF and behavioral detection/honeypots are two halves of a complete defense.
+                                </em>
+                            </li>
                         </ul>
                     </div>
                 </div>
