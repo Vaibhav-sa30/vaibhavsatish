@@ -1593,7 +1593,7 @@ h1, h2, h3 {
 }
 .sprint-timeline-detail .hacktalk-item {
   border-bottom: 1px solid var(--border);
-  padding: 0.45rem 0;
+  padding: 0.1rem 0;
 }
 .sprint-timeline-detail .hacktalk-item:last-child {
   border-bottom: 0;
@@ -1629,7 +1629,7 @@ h1, h2, h3 {
   outline-offset: 3px;
 }
 .sprint-timeline-detail .hacktalk-item-detail {
-  padding: 0.45rem 0 0.2rem;
+  padding: 0.15rem 0 0;
 }
 .sprint-timeline-detail .hacktalk-item-detail ol {
   margin: 0;
